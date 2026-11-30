@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Al2O3 ALD(TMA/H2O) XR ALD 공정실습 41회 실험으로 찾은 공정 윈도우와 사이클 21% 단축 개선, 공개 논문 비교">
+<title>ALD 증착 데이터 분석</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: process-engineering analytics dashboard in a soft SaaS style (user picked style C)
+   IDEA a modern analytics product: menu of analyses on the left, one analysis per screen on the right
+   PICTURE the active analysis chart, large, in a rounded white card with gradient-filled traces
+   COLOUR lavender-to-sky canvas, white cards with soft shadows, indigo-violet #6c5ce7 data, amber #f5a524 / rose #f25f7a for defects
+   TYPE Inter + Noto Sans KR
+   LAYOUT laptop: 248px light sidebar + card grid; phone: top bar with scrolling menu, cards stacked */
+:root{color-scheme:light;--bg:#ffffff;--canvas:#f6f4ff;--ink:#1c1a33;--mut:#7a7896;--line:#ebe9f6;--grid:#efedf8;--panel2:#f6f4ff;--blue:#6c5ce7;--vio2:#8b7ff0;--ok:#6c5ce7;--low:#f5a524;--over:#f25f7a;--bad:#d6336c;--none:#c4c2d6;--okz:rgba(108,92,231,.07);--badz:rgba(242,95,122,.09);--lowz:rgba(245,165,36,.10);--sh:0 1px 2px rgba(30,20,80,.04),0 10px 28px rgba(60,40,160,.07)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#f4f3ff;color:var(--ink);font:15px/1.6 Inter,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;background:linear-gradient(135deg,#f5f3ff 0%,#f1f5ff 55%,#eef8ff 100%)}
+aside{background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border-right:1px solid var(--line);color:#4a4766;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px;padding-left:max(14px,env(safe-area-inset-left,0px))}
+.logo{display:flex;align-items:center;gap:12px;padding:4px 8px 20px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#8b7ff0,#5a4bd6);display:grid;place-items:center;font:700 12px Inter,sans-serif;color:#fff;flex:none;box-shadow:0 6px 14px rgba(108,92,231,.35)}
+.logo b{display:block;font-size:16px;line-height:1.2}
+.logo span{font-size:12.5px;color:var(--mut)}
+.home{display:block;font-size:13px;font-weight:600;color:#4f3fd0;text-decoration:none;padding:6px 12px;margin:-8px 0 8px;border-radius:10px}.home:hover{background:#f3f1ff}
+.mlab{font-size:12px;font-weight:600;color:#a3a1bd;padding:10px 12px 6px}
+nav.menu{display:flex;flex-direction:column;gap:2px}
+nav.menu a{display:flex;align-items:center;gap:12px;color:#4a4766;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:14.5px;white-space:nowrap}
+nav.menu a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.menu a:hover,nav.menu a:focus-visible{background:#f3f1ff;color:var(--ink);outline:none}
+nav.menu a.on{background:#ece9ff;color:#4f3fd0;font-weight:600}
+.who{margin-top:auto;padding:14px;border-radius:14px;background:#f3f1ff;font-size:13px;color:var(--mut)}
+.who b{display:block;color:var(--ink);font-size:14px}
+main{padding:26px clamp(16px,2.6vw,36px) 32px;padding-right:max(clamp(16px,2.6vw,36px),env(safe-area-inset-right,0px))}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;margin-bottom:18px}
+h1{font-size:clamp(23px,2.3vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:700}
+.sub{color:var(--mut);margin:4px 0 0;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mut);white-space:nowrap;box-shadow:0 1px 2px rgba(30,20,80,.06)}
+.chip b{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border-radius:16px;padding:18px 18px 12px;box-shadow:var(--sh)}
+.card h3{font-size:15px;font-weight:600;margin:0 0 2px}
+.card .cap{font-size:13px;color:var(--mut);margin:0 0 6px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.kpis{display:grid;grid-template-rows:repeat(4,auto);gap:16px}
+.kpi .v{font:700 30px/1.15 Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kpi .l{font-size:13px;color:var(--mut)}
+.kpi .d{font-size:13px;color:var(--blue);font-weight:500}
+.kpi .d.w{color:#c27c00}
+.chart{width:100%;height:340px}
+.chart.tall{height:440px}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;align-items:center;gap:10px;font-size:13.5px}
+.bar i{display:block;height:10px;border-radius:999px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ins dl{margin:0}
+.ins dt{font-size:12.5px;font-weight:600;color:var(--blue);margin-top:14px}
+.ins dt:first-child{margin-top:4px}
+.ins dd{margin:2px 0 0}
+.ins dd.q{background:linear-gradient(135deg,#f3f1ff,#eef5ff);padding:12px 14px;border-radius:12px;margin-top:6px}
+.find{margin:6px 0 0;padding:0;list-style:none;counter-reset:f}
+.find li{counter-increment:f;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--grid)}
+.find li:first-child{border-top:0}
+.find li::before{content:counter(f);width:24px;height:24px;border-radius:8px;background:#ece9ff;color:#4f3fd0;font:600 12px/24px Inter,sans-serif;text-align:center}
+.find b{display:block}
+.find a,.ins a{color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.lamp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.facts .card b{display:block;margin-bottom:4px}
+.facts .card p{margin:0;color:var(--mut)}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filt button{font:inherit;font-size:13px;border:0;background:#f3f1ff;border-radius:999px;padding:6px 12px;cursor:pointer;color:#4a4766;min-height:34px}
+.filt button:hover{background:#e8e4ff}
+.filt button[aria-pressed=true]{background:var(--blue);color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:13.5px;width:100%}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--mut);font-weight:500;white-space:nowrap;background:#faf9ff}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+td.v{white-space:nowrap}
+td.note{min-width:16em;color:var(--mut)}
+.foot{color:var(--mut);font-size:12.5px;margin-top:22px}
+.story{margin:6px 0 0;padding:0;list-style:none}
+.story li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--grid)}
+.story li:first-child{border-top:0}
+.story .tag{font:600 12px/1 Inter,sans-serif;padding:6px 0;border-radius:999px;text-align:center;align-self:start;background:#ece9ff;color:#4f3fd0}
+.story .tag.x{background:#ffe8ee;color:#c2255c}.story .tag.g{background:#dcf7ef;color:#0f8a6a}
+.story b{display:block}
+tr.pick{background:#f3f1ff!important}tr.pick td{font-weight:600;color:#4f3fd0}
+.scroll td,.scroll th{white-space:nowrap}
+.src{font-size:13px;color:var(--mut);margin:8px 0 0;padding-left:18px}.src li{margin:3px 0}.src a{color:var(--blue)}
+.mgrp{display:flex;align-items:center;gap:6px;font:600 11.5px/1.3 Inter,"Noto Sans KR",sans-serif;color:var(--mut);padding:16px 12px 6px;white-space:nowrap}
+.mgrp i{font-style:normal;background:#ece9ff;color:#4f3fd0;border-radius:6px;padding:2px 7px;font-size:11px}
+nav.menu a .no{margin-left:auto;font:600 11.5px Inter,sans-serif;color:#a5a2c0}
+nav.menu a.on .no{color:#7d6ff0}
+.crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#4f3fd0;margin-bottom:8px}
+.crumb span{background:#ece9ff;border-radius:999px;padding:3px 10px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.pn a{flex:1;max-width:48%;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--sh);text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px}
+.pn a small{display:block;color:var(--mut);font-size:12px;font-weight:500;margin-bottom:2px}
+.pn a.nx{text-align:right;margin-left:auto}
+.pn a:hover{background:#f7f6ff}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:8px}
+.fg{background:#faf9ff;border-radius:14px;padding:12px}
+.fgh{font-weight:600;font-size:13.5px;margin:0 0 10px;color:var(--ink)}
+.fgh i{font-style:normal;background:var(--blue);color:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px;margin-right:6px}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fs a{position:relative;background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--mut);text-decoration:none;box-shadow:0 1px 2px rgba(30,20,80,.06)}
+.fs a b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.fs a:hover{box-shadow:0 0 0 2px #d9d3ff}
+.fs a:not(:last-child)::after{content:"›";position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:#b9b0f5;font:700 18px/1 Inter,sans-serif}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-bottom:22px}
+.rules a{display:block;text-decoration:none;color:inherit}
+.rules .card b{display:block;margin-bottom:4px;color:var(--ink)}
+.rules .card p{margin:0;color:var(--mut)}
+.rules .card .k{display:inline-block;font:600 11.5px Inter,sans-serif;color:#4f3fd0;background:#ece9ff;border-radius:6px;padding:2px 7px;margin-bottom:8px}
+h2.sec{font-size:17px;margin:4px 0 12px}
+.bridge{background:linear-gradient(135deg,#efeaff,#e6f0ff);border-radius:16px;padding:18px 20px;margin-top:22px}
+.bridge b{display:block;font-size:15.5px;margin-bottom:4px}
+.bridge a{color:#4f3fd0;font-weight:600}
+.how{margin:6px 0 0;padding:0;list-style:none;counter-reset:h}
+.how li{counter-increment:h;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--grid)}
+.how li:first-child{border-top:0}
+.how li::before{content:counter(h);width:24px;height:24px;border-radius:8px;background:var(--blue);color:#fff;font:600 12px/24px Inter,sans-serif;text-align:center}
+.how b{display:block}
+@media(max-width:1100px){.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.s3,.s4,.s5{grid-column:span 6}.s7,.s8{grid-column:span 12}}
+@media(max-width:820px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+ aside{position:sticky;top:0;z-index:5;height:auto;padding:10px 16px 8px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-right:0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.9)}
+ .logo{padding:0 0 8px;margin-bottom:4px}
+ .mlab,.who{display:none}
+ .home{margin:0 0 4px;padding:2px 0}
+ .mgrp{padding:7px 2px 7px 10px;flex:none}
+ .pn a{font-size:13.5px}
+ nav.menu{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px}
+ nav.menu a{flex:none;padding:7px 12px;font-size:13.5px}
+ .grid>*{grid-column:span 12!important}
+ .chart{height:300px}.chart.tall{height:360px}
+}
+@media(max-width:600px){.fs{grid-template-columns:minmax(0,1fr)}.fs a::after{display:none}table{font-size:13px}th,td{padding:6px 4px}.kpi .v{font-size:26px}}
+</style>
+</head>
+<body>
+
+
+<div class="app">
+<aside>
+ <a class="logo" href="#overview"><span class="mark">ALD</span><span><b>ALD 증착 분석</b><span>Al₂O₃ · TMA/H₂O</span></span></a>
+ <a class="home" href="../">← 포트폴리오 홈</a>
+ <nav class="menu" id="menu" aria-label="분석 메뉴"></nav>
+ <div class="who"><b>정재승</b>반도체 전공정 프로젝트<br>XR 시뮬레이터 실험</div>
+</aside>
+
+<main>
+ <section data-view="overview">
+  <div class="head"><div><h1>ALD 공정 실습 · 개선 프로젝트</h1><p class="sub">XR ALD 장비 실습으로 공정 규칙을 찾고, 그 규칙으로 사이클을 21% 줄인 Al₂O₃ 프로젝트</p></div>
+   <div class="chips"><span class="chip">기준 <b>Chamber 150 °C</b></span><span class="chip"><b>TMA 2 s / purge 10 s</b></span><span class="chip"><b>200 cycle</b></span><span class="chip">캐니스터 <b>10 °C</b></span></div></div>
+  <div class="grid">
+   <div class="card s12"><h3>프로젝트 흐름</h3><p class="cap">진행한 순서 그대로 · 누르면 그 단계로 이동</p>
+    <div class="flow">
+     <div class="fg"><p class="fgh"><i>STEP 1</i>ALD 공정 실습 (XR 장비, Run 0–34)</p>
+      <div class="fs">
+       <a href="#pulse"><b>1 · 변수 실험</b>feed, purge, 온도, 캐니스터, cycle을 하나씩 바꿔 증착</a>
+       <a href="#surface"><b>2 · 3D 공정 윈도우</b>온도 × feed에서 정상 영역 확인</a>
+       <a href="#insights"><b>3 · 찾은 규칙</b>포화점, 온도 윈도우 등 6가지 규칙 정리</a>
+      </div></div>
+     <div class="fg"><p class="fgh"><i>STEP 2</i>공정 개선 프로젝트 (Run 35–40)</p>
+      <div class="fs">
+       <a href="#lit"><b>4 · 논문 비교</b>실습 규칙이 실제 공정과 맞는지 확인</a>
+       <a href="#improve"><b>5 · 사이클 단축</b>24 → 19 s, feed 3 s / purge 4 s</a>
+       <a href="#conclusion"><b>6 · 결론</b>얻은 것과 실제 공정에 가져갈 것</a>
+      </div></div>
+    </div></div>
+   <div class="s3 kpis">
+    <div class="card kpi"><div class="l">증착 실험</div><div class="v">41 runs</div><div class="d">재현성 3/3 동일 (Run 3·31·32)</div></div>
+    <div class="card kpi"><div class="l">윈도우 안 GPC</div><div class="v">1.0 Å/cycle</div><div class="d">두께 = 0.1 nm × cycle, R² 1.000</div></div>
+    <div class="card kpi"><div class="l">ALD 온도 윈도우</div><div class="v">100–250 °C</div><div class="d w">300 °C부터 GPC 감소</div></div>
+    <div class="card kpi"><div class="l">공정 개선 (XR 검증)</div><div class="v">24 → 19 s</div><div class="d">사이클 −21% · feed 3 s / purge 4 s</div></div>
+   </div>
+   <div class="card" style="grid-column:span 9"><h3>3D 공정 윈도우</h3><p class="cap">온도 × TMA feed → GPC · 진한 보라 = GPC 1.0 ± 5% 정상 영역 · 드래그로 회전</p><div id="cMapMini" class="chart tall"></div></div>
+   <div class="card s7"><h3>ALD 온도 윈도우</h3><p class="cap">Chamber 온도별 GPC · 점에 마우스를 올리면 run 조건과 판정</p><div id="cHero" class="chart"></div></div>
+   <div class="card s5"><h3>핵심 발견</h3>
+    <ol class="find">
+     <li><span><b>포화점 feed 2 s, purge 2 s</b>그보다 짧으면 부족(×0.5) 또는 CVD성 과증착(×2.0). <a href="#pulse">1-1 보기</a></span></li>
+     <li><span><b>온도 윈도우 100–250 °C</b>300 °C 이상은 두께가 줄어도 판정은 "정상", 두께를 직접 봐야 함. <a href="#window">1-2 보기</a></span></li>
+     <li><span><b>캐니스터는 10–20 °C만 정상</b>30 °C부터 2000 nm 오염, 펄스 시간으로 보정 안 됨. <a href="#canister">1-3 보기</a></span></li>
+     <li><span><b>결함 두 개가 상쇄되면 두께는 정상</b>두께 하나로는 못 잡아 FDC 센서 모니터링이 필요. <a href="#cancel">1-5 보기</a></span></li>
+     <li><span><b>퍼지는 feed 이상이어야 정상</b>1차 단축안(4/3) 실패에서 찾은 규칙. 이를 이용해 사이클 24 s → 19 s. <a href="#improve">2-2 보기</a></span></li>
+    </ol></div>
+  </div>
+ </section>
+
+
+ <section data-view="improve" hidden>
+  <div class="head"><div><h1>공정 개선: 사이클 단축</h1><p class="sub">경계 찾기 → 1차안 실패 → 가설 검증 → 양쪽 여유를 둔 최종안 (모든 숫자는 XR 실측)</p></div>
+   <div class="chips"><span class="chip">Chamber <b>150 °C</b></span><span class="chip">캐니스터 <b>10 °C</b></span><span class="chip"><b>200 cycle</b></span><span class="chip">H₂O <b>2 s / 10 s 고정</b></span></div></div>
+  <div class="grid">
+   <div class="s3 kpis">
+    <div class="card kpi"><div class="l">한 사이클</div><div class="v">24 → 19 s</div><div class="d">−21% · 200 cycle 80 → 약 63분</div></div>
+    <div class="card kpi"><div class="l">같은 시간 처리량</div><div class="v">×1.26</div><div class="d">24 ÷ 19</div></div>
+    <div class="card kpi"><div class="l">feed 경계 여유</div><div class="v">0–1 → 1–2 s</div><div class="d">표준보다 불량 경계에서 1 s 더 멂</div></div>
+    <div class="card kpi"><div class="l">검증 실험</div><div class="v">6 runs</div><div class="d">Run 35–40, 가설대로 6/6</div></div>
+   </div>
+   <div class="card s9" style="grid-column:span 9"><h3>XR 실측 공정 창 (feed × purge)</h3><p class="cap">점 = 직접 돌린 run · 분홍 영역 = purge &lt; feed(과증착) · 노란 영역 = feed 1 s(부족) · 점에 마우스를 올리면 run 정보</p><div id="cImp" class="chart tall"></div></div>
+   <div class="card s6"><h3>문제 해결 과정</h3>
+    <ol class="story">
+     <li><span class="tag">문제</span><span><b>표준 레시피는 느리고 경계에 붙어 있음</b>TMA 2 s / purge 10 s, 한 사이클 24 s. feed 1 s면 부족이라 feed 2 s는 불량 바로 다음 칸.</span></li>
+     <li><span class="tag">경계</span><span><b>한 변수씩 바꿔 경계 찾기 (Run 1–34)</b>feed 1 s 부족(0.5 Å), purge 1 s 과증착(2.0 Å). purge 2–10 s는 모두 정상이라 10 s는 과해 보임.</span></li>
+     <li><span class="tag x">실패</span><span><b>1차 단축안 feed 4 s / purge 3 s → 40 nm 과증착 (Run 35)</b>"purge는 2 s만 넘으면 된다"는 가정이 틀림.</span></li>
+     <li><span class="tag">가설</span><span><b>TMA를 많이 넣을수록 퍼지도 길어야 한다</b>남는 TMA가 늘어 빼는 데 시간이 더 걸림 → "purge ≥ feed".</span></li>
+     <li><span class="tag">검증</span><span><b>결과가 갈릴 조건 4개만 실험 (Run 36–39)</b>3/3·4/4·5/5 정상, 3/2 과증착. 4/4 모두 예상대로.</span></li>
+     <li><span class="tag g">결과</span><span><b>feed 3 s / purge 4 s, 20 nm 정상 (Run 40)</b>설정 간격이 1 s라 경계의 정확한 위치를 모름 → 두 경계 모두 최소 1 s 여유가 보장되는 가장 짧은 레시피.</span></li>
+    </ol></div>
+   <div class="card s6"><h3>후보 레시피 비교</h3><p class="cap">경계 여유 = 실제 경계가 있을 수 있는 1 s 구간 기준</p>
+    <div class="scroll"><table><thead><tr><th>feed / purge</th><th>사이클</th><th>XR</th><th>feed 여유</th><th>purge 여유</th><th>판단</th></tr></thead><tbody>
+     <tr><td>2 / 10 s (표준)</td><td class="n">24 s</td><td>정상</td><td class="n">0–1 s</td><td class="n">8 s+</td><td>feed 경계</td></tr>
+     <tr><td>2 / 2 s</td><td class="n">16 s</td><td>정상</td><td class="n">0–1 s</td><td class="n">0–1 s</td><td>양쪽 경계</td></tr>
+     <tr><td>3 / 3 s</td><td class="n">18 s</td><td>정상</td><td class="n">1–2 s</td><td class="n">0–1 s</td><td>purge 경계</td></tr>
+     <tr><td>4 / 3 s</td><td class="n">19 s</td><td>과증착</td><td class="n">—</td><td class="n">—</td><td>실패</td></tr>
+     <tr class="pick"><td>3 / 4 s (최종)</td><td class="n">19 s</td><td>정상</td><td class="n">1–2 s</td><td class="n">1–2 s</td><td>양쪽 여유</td></tr>
+     <tr><td>4 / 4 s</td><td class="n">20 s</td><td>정상</td><td class="n">2–3 s</td><td class="n">0–1 s</td><td>purge 경계</td></tr>
+    </tbody></table></div>
+    <dl class="ins" style="margin-top:10px"><dt>면접 포인트</dt><dd class="q">"3/3도 정상이었지만 고르지 않았습니다. 장비 설정 간격이 1초라 실제 경계가 3초 바로 아래일 수 있어, 여유가 보장된 3/4를 택했습니다."</dd></dl></div>
+  </div>
+ </section>
+
+ <section data-view="lit" hidden>
+  <div class="head"><div><h1>논문과 비교</h1><p class="sub">개선에 들어가기 전에, XR 실습 규칙이 실제 공정 논문과 어디까지 맞는지 확인</p></div><div class="chips"><span class="chip">Al₂O₃ · <b>TMA/H₂O</b></span><span class="chip">원문 확인한 논문 <b>3편</b></span></div></div>
+  <div class="grid">
+   <div class="card s8"><h3>온도별 성장률: XR vs 논문</h3><p class="cap">보라 선 = XR 실측 · 주황 테두리 기호 = 논문 값 · 마우스를 올리면 출처</p><div id="cLit" class="chart tall"></div></div>
+   <div class="card s4 ins"><h3>비교 결과</h3><dl>
+    <dt>맞는 점</dt><dd>성장률이 일정한 온도 구간이 있고(XR 100–250 °C), 저온에서 떨어짐(Kim 2022: 80 °C 약 0.9 Å). 너무 많이 넣으면 과성장(Robinson 2025: 1.5 Å 이상) → XR의 "purge ≥ feed"와 같은 방향.</dd>
+    <dt>다른 점</dt><dd>XR 1.0 Å는 논문 1.1–1.27 Å보다 10–20% 낮음. 300 °C 위에서 실제 TMA는 열분해되는데(Puurunen 2005), XR은 단순히 성장이 줄게 표현. 논문 펄스는 ms 단위라 XR의 초 단위 시간은 실제 장비에 그대로 못 씀.</dd>
+    <dt>그래서</dt><dd class="q">경향(온도 윈도우, 포화, 과다 공급)은 논문과 같아 개선에 믿고 쓸 수 있음. 절대 숫자는 XR 안에서만 의미가 있으므로, 개선은 XR 안에서 하고 실제 공정에는 <b>방법</b>을 가져갑니다.</dd></dl>
+    <ol class="src">
+     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8948174/" target="_blank" rel="noopener">Kim et al., Scientific Reports 12, 5124 (2022)</a></li>
+     <li><a href="https://arxiv.org/abs/2507.00958" target="_blank" rel="noopener">Robinson et al., arXiv:2507.00958 (2025, 프리프린트)</a></li>
+     <li><a href="https://sarjaweb.vtt.fi/julkaisut/muut/2010/Puurunen.pdf" target="_blank" rel="noopener">Puurunen, J. Appl. Phys. 97, 121301 (2005)</a></li>
+    </ol></div>
+  </div>
+ </section>
+
+ <section data-view="pulse" hidden>
+  <div class="head"><div><h1>펄스 · 퍼지 시간</h1><p class="sub">TMA feed와 purge를 하나씩 바꿨을 때의 GPC</p></div><div class="chips"><span class="chip">Chamber <b>150 °C</b></span><span class="chip"><b>200 cycle</b></span></div></div>
+  <div class="grid">
+   <div class="card s6"><h3>TMA feed 포화 곡선</h3><p class="cap">2 s부터 GPC 1.0 Å/cycle에서 멈춤</p><div id="c1" class="chart"></div></div>
+   <div class="card s6"><h3>TMA purge 시간</h3><p class="cap">1 s면 잔류 TMA가 기상 반응해 GPC 2배</p><div id="c2" class="chart"></div></div>
+   <div class="card s6 ins"><h3>feed 해석</h3><dl>
+    <dt>결과</dt><dd>feed 1 s는 0.5 Å/cycle, "증착이 부족합니다"와 웨이퍼 얼룩. 2 s 이상(2·3·4·5 s)은 모두 1.0 Å/cycle.</dd>
+    <dt>공정 의미</dt><dd>표면 반응 자리(–OH)가 다 차면 더 넣어도 붙지 않는 <b>자기제한(self-limiting)</b> 반응. 포화점이 최소 feed 시간.</dd>
+    <dt>면접 포인트</dt><dd class="q">"포화점이 2 s라서, 양산 레시피는 밸브 응답 편차를 고려해 2 s보다 여유 있게 잡겠습니다."</dd></dl></div>
+   <div class="card s6 ins"><h3>purge 해석</h3><dl>
+    <dt>결과</dt><dd>purge 1 s는 GPC 2.0 Å/cycle, 40 nm "과증착"과 탁한 웨이퍼. 2–10 s는 모두 1.0 Å/cycle.</dd>
+    <dt>공정 의미</dt><dd>남은 TMA가 다음 H₂O와 기체 상태에서 만나 <b>CVD처럼</b> 쌓임. 균일도와 막질이 같이 나빠짐.</dd>
+    <dt>면접 포인트</dt><dd class="q">"purge를 줄이면 cycle이 24 s에서 16 s로 짧아져 생산성이 오르지만, 경계(2 s)에 붙이면 위험해서 3–5 s로 여유를 두겠습니다."</dd></dl></div>
+  </div>
+ </section>
+
+ <section data-view="window" hidden>
+  <div class="head"><div><h1>온도 윈도우</h1><p class="sub">Chamber 온도 50–500 °C에서의 GPC</p></div><div class="chips"><span class="chip">TMA <b>2 s / 10 s</b></span><span class="chip"><b>200 cycle</b></span></div></div>
+  <div class="grid">
+   <div class="card s8"><h3>ALD 공정 윈도우</h3><p class="cap">100–250 °C에서 평탄, 300 °C부터 감소, 500 °C 증착 안 됨</p><div id="c3" class="chart tall"></div></div>
+   <div class="card s4 ins"><h3>해석</h3><dl>
+    <dt>결과</dt><dd>50 °C 0.5 · 100–250 °C 1.0 · 300 °C 0.8 · 350 °C 0.5 · 400 °C 0.2 · 500 °C 0 Å/cycle.</dd>
+    <dt>공정 의미</dt><dd>저온은 반응 에너지 부족으로 반응이 덜 끝나고, 고온은 표면 –OH가 떨어져(탈수산화) 붙을 자리가 줄어듦. 그 사이 평탄 구간이 <b>ALD 윈도우</b>.</dd>
+    <dt>눈여겨볼 점</dt><dd class="q">300–400 °C에서 두께가 20–80% 줄어도 판정은 "정상". 판정 문구가 아니라 두께 데이터를 직접 봐야 합니다.</dd></dl></div>
+  </div>
+ </section>
+
+ <section data-view="canister" hidden>
+  <div class="head"><div><h1>소스 공급 (캐니스터 온도)</h1><p class="sub">TMA 캐니스터(Source1) 온도별 두께</p></div><div class="chips"><span class="chip">Chamber <b>150 °C</b></span><span class="chip"><b>200 cycle</b></span></div></div>
+  <div class="grid">
+   <div class="card s8"><h3>캐니스터 온도 vs 두께</h3><p class="cap">10–20 °C만 정상, 30 °C부터 100배 과공급 · 세로축 로그</p><div id="c4" class="chart tall"></div></div>
+   <div class="card s4 ins"><h3>해석</h3><dl>
+    <dt>결과</dt><dd>0 °C 0 nm(증착 안 됨), 10·20 °C 20 nm, 30·40·50 °C 2000 nm("과증착되거나 Chamber가 오염").</dd>
+    <dt>공정 의미</dt><dd>TMA는 증기압이 온도에 민감한 액체 소스라 캐니스터 온도가 곧 공급량. 30 °C + feed 1 s(E1)도 1000 nm, 0 °C + feed 10 s(E2)도 0 nm.</dd>
+    <dt>면접 포인트</dt><dd class="q">"소스 공급량 문제는 펄스 시간으로 보정되지 않았습니다. 캐니스터 온도는 레시피보다 먼저 잡아야 하는 장비 조건입니다."</dd></dl></div>
+  </div>
+ </section>
+
+ <section data-view="cycles" hidden>
+  <div class="head"><div><h1>두께 · cycle 선형성</h1><p class="sub">cycle 수 20–200에서의 두께</p></div><div class="chips"><span class="chip">기준 조건</span></div></div>
+  <div class="grid">
+   <div class="card s8"><h3>cycle 수 vs 두께</h3><p class="cap">두께 = 0.1 nm × cycle, 핵생성 지연 없음</p><div id="c5" class="chart tall"></div></div>
+   <div class="card s4 ins"><h3>해석</h3><dl>
+    <dt>결과</dt><dd>20·60·100·140·180·200 cycle에서 2·6·10·14·18·20 nm. 기울기 0.1 nm/cycle(= GPC 1.0 Å), 절편 0, R² = 1.000.</dd>
+    <dt>공정 의미</dt><dd>기울기가 GPC, 절편 0은 초기 cycle에 막이 잘 안 붙는 <b>핵생성 지연</b>이 없다는 뜻. 목표 두께에서 cycle 수를 바로 계산할 수 있음.</dd>
+    <dt>예시</dt><dd class="q">커패시터 유전막 5 nm 목표 → 5 nm ÷ 0.1 nm/cycle = 50 cycle.</dd></dl></div>
+  </div>
+ </section>
+
+ <section data-view="cancel" hidden>
+  <div class="head"><div><h1>결함 상쇄 (Run 30)</h1><p class="sub">feed 부족과 purge 부족을 동시에 넣었을 때</p></div><div class="chips"><span class="chip">Chamber <b>150 °C</b></span><span class="chip"><b>200 cycle</b></span></div></div>
+  <div class="grid">
+   <div class="card s8"><h3>조건별 GPC</h3><p class="cap">0.5 × 2.0 = 1.0 → 두께와 판정 모두 "정상"</p><div id="c6" class="chart tall"></div></div>
+   <div class="card s4 ins"><h3>해석</h3><dl>
+    <dt>결과</dt><dd>feed 1 s(×0.5) + purge 1 s(×2.0) = 1.0, 기준과 같은 20 nm에 판정 "정상".</dd>
+    <dt>공정 의미</dt><dd>실제 장비라면 막질은 나쁜데 두께 계측으로는 안 잡히는 상황. 그래서 양산에서는 압력, 밸브 시간 같은 <b>장비 센서(FDC)</b>를 함께 모니터링.</dd>
+    <dt>다음 단계</dt><dd class="q">이 사례가 SPC·FDC 모니터링 분석의 출발점입니다.</dd></dl></div>
+  </div>
+ </section>
+
+ <section data-view="surface" hidden>
+  <div class="head"><div><h1>3D 공정 윈도우</h1><p class="sub">온도 × TMA feed → GPC, 진한 보라가 정상 영역(GPC 1.0 ± 5%)</p></div><div class="chips"><span class="chip">● 기준 <b>150 °C, feed 2 s</b></span><span class="chip">◆ 최종안 <b>150 °C, feed 3 s</b></span><span class="chip">드래그 회전 · 휠 확대</span></div></div>
+  <div class="grid">
+   <div class="card s8"><h3>GPC 곡면과 정상 영역</h3><p class="cap">진한 보라 = 정상 영역(GPC 1.0 ± 5%) · 연한 곡면 = 그 밖의 조건 · 마우스를 올리면 조건과 GPC</p><div id="c7" class="chart tall"></div></div>
+   <div class="card s4 ins"><h3>해석</h3><dl>
+    <dt>결과</dt><dd>정상 영역은 100–250 °C, feed 2 s 이상의 평평한 지붕. 기준 레시피(●)는 지붕의 feed 쪽 가장자리에 붙어 있음.</dd>
+    <dt>공정 의미</dt><dd>feed가 조금만 짧아져도 "부족"으로 떨어짐. feed 3 s(◆)로 옮기면 경계에서 1 s 이상 떨어짐. 이것이 <b>공정 마진</b>이고, STEP 2 <a href="#improve">사이클 단축</a>의 출발점.</dd>
+    <dt>만든 방법</dt><dd>1D 결과를 기준 대비 배수로 바꿔 <b>GPC = 1.0 × f(온도) × f(feed)</b>로 곱함. 측정점 사이는 직선 보간.</dd>
+    <dt>검증</dt><dd>두 변수를 같이 바꾼 XR 실험과 일치: E4(300 °C + feed 5 s) 0.8 / 0.8, E5(50 °C + feed 5 s) 0.5 / 0.5, E6(feed 1 s + purge 1 s) 1.0 / 1.0.</dd>
+    <dt>면접 포인트</dt><dd class="q">"레시피는 결과가 맞는 점이 아니라 주변이 다 맞는 점에 잡아야 합니다."</dd></dl></div>
+  </div>
+ </section>
+
+ <section data-view="data" hidden>
+  <div class="head"><div><h1>실험 기록</h1><p class="sub">run별 조건, 두께, 시뮬레이터 판정 (xr_runs.csv)</p></div><div class="chips"><span class="chip" id="cnt"></span></div></div>
+  <div class="card"><div class="filt" id="filt"></div>
+   <div class="scroll"><table><thead><tr><th>Run</th><th>캐니스터 °C</th><th>Chamber °C</th><th>feed s</th><th>purge s</th><th>cycle</th><th>두께 nm</th><th>GPC Å</th><th>판정</th><th>메모</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+ </section>
+
+ <section data-view="insights" hidden>
+  <div class="head"><div><h1>실습에서 찾은 규칙</h1><p class="sub">STEP 1 실험(Run 0–34)을 정리한 공정 규칙과 XR 장비의 특성</p></div></div>
+  <h2 class="sec">공정 규칙 6가지</h2>
+  <div class="rules">
+   <a href="#pulse"><div class="card"><span class="k">1-1</span><b>feed는 2 s에서 포화</b><p>1 s는 0.5 Å(부족), 2 s 이상은 1.0 Å로 고정. 자기제한 반응.</p></div></a>
+   <a href="#pulse"><div class="card"><span class="k">1-1</span><b>purge는 최소 2 s</b><p>1 s면 남은 TMA가 H₂O와 만나 2.0 Å(과증착). 2–10 s는 모두 정상.</p></div></a>
+   <a href="#window"><div class="card"><span class="k">1-2</span><b>온도 윈도우 100–250 °C</b><p>저온은 반응 부족, 300 °C부터 GPC 감소. 판정은 "정상"이라 두께로 확인.</p></div></a>
+   <a href="#canister"><div class="card"><span class="k">1-3</span><b>캐니스터는 10–20 °C</b><p>0 °C는 증착 안 됨, 30 °C부터 2000 nm 오염. 펄스 시간으로 보정 안 됨.</p></div></a>
+   <a href="#cycles"><div class="card"><span class="k">1-4</span><b>두께 = 0.1 nm × cycle</b><p>R² 1.000, 핵생성 지연 없음. 목표 두께에서 cycle 수를 바로 계산.</p></div></a>
+   <a href="#cancel"><div class="card"><span class="k">1-5</span><b>두께만으로는 못 잡는 불량</b><p>feed 부족(×0.5)과 purge 부족(×2.0)이 겹치면 두께 정상. FDC 센서 필요.</p></div></a>
+  </div>
+  <h2 class="sec">XR 장비 특성</h2>
+  <div class="facts">
+   <div class="card"><b>결과가 매번 같다</b><p>같은 조건 3번(Run 3·31·32) 모두 20 nm. 실제 장비 같은 산포가 없어서 산포·Cpk 같은 양산 지표는 다루지 않았습니다.</p></div>
+   <div class="card"><b>요인별 배수를 곱한다</b><p>×0.5, ×2.0 같은 계단형 배수를 곱하는 구조. E4·E5·E6에서 곱한 값과 실측이 일치했습니다.</p></div>
+   <div class="card"><b>판정은 일부 변수만 본다</b><p>feed·purge·캐니스터에는 반응하지만, chamber 온도로 두께가 줄어도 "정상"으로 나옵니다.</p></div>
+   <div class="card"><b>설정 간격은 1 s, 두께 해상도는 1 nm</b><p>경계는 1 s 구간 안 어딘가에 있음. cycle을 200으로 크게 잡아 GPC를 0.05 Å 단위까지 읽었습니다.</p></div>
+  </div>
+  <div class="bridge"><b>그래서 STEP 2: 공정 개선 프로젝트로</b>규칙을 보니 표준 레시피(feed 2 s / purge 10 s, 한 사이클 24 s)는 feed 경계에 바로 붙어 있고, purge는 최소 2 s보다 5배 깁니다. 더 빠르면서 양쪽 경계에서 여유 있는 레시피를 찾기로 했습니다. 먼저 이 규칙들이 실제 공정 논문과 맞는지 확인합니다. <a href="#lit">논문 비교 보기 →</a></div>
+ </section>
+
+ <section data-view="conclusion" hidden>
+  <div class="head"><div><h1>결론</h1><p class="sub">실습으로 규칙을 찾고, 논문으로 확인하고, 그 규칙으로 레시피를 개선</p></div><div class="chips"><span class="chip">XR 증착 <b>41 runs</b></span><span class="chip">논문 <b>3편</b></span></div></div>
+  <div class="grid">
+   <div class="card s4 ins"><h3>STEP 1에서 얻은 것</h3><dl><dt>정상 조건의 경계</dt><dd>feed 포화 2 s, purge 최소 2 s, 온도 100–250 °C, 캐니스터 10–20 °C, 두께 0.1 nm/cycle.</dd><dt>발견</dt><dd>표준 레시피는 feed 경계에 붙어 있고 purge는 필요 이상으로 김.</dd></dl></div>
+   <div class="card s4 ins"><h3>STEP 2에서 바꾼 것</h3><dl><dt>레시피</dt><dd>TMA feed 2 → 3 s, purge 10 → 4 s. Run 40에서 20 nm 정상.</dd><dt>효과</dt><dd>사이클 24 → 19 s(−21%), 200 cycle 80 → 약 63분, 처리량 ×1.26. feed 경계 여유 0–1 s → 1–2 s.</dd></dl></div>
+   <div class="card s4 ins"><h3>논문 비교로 본 한계</h3><dl><dt>맞는 점</dt><dd>온도 윈도우, 저온 GPC 감소, 과다 공급 시 과성장은 논문과 같은 방향.</dd><dt>다른 점</dt><dd>XR GPC는 논문보다 10–20% 낮고, 시간은 초 단위(논문은 ms). 3 s / 4 s 숫자는 실제 장비에 그대로 못 씀.</dd></dl></div>
+   <div class="card s7"><h3>실제 공정에 가져갈 방법</h3>
+    <ol class="how">
+     <li><span><b>한 변수씩 바꿔 경계부터 찾는다</b>Run 1–34. 정상/불량이 갈리는 지점을 먼저 확인.</span></li>
+     <li><span><b>실패를 가설로 바꾼다</b>1차안 4/3 s 과증착(Run 35) → "purge ≥ feed".</span></li>
+     <li><span><b>결과가 갈릴 조건만 검증한다</b>4 runs(Run 36–39)로 가설 확인, 4/4 예상대로.</span></li>
+     <li><span><b>경계에서 여유를 두고 고른다</b>설정 간격 1 s를 고려해 양쪽 경계에서 최소 1 s 떨어진 3/4 s 선택.</span></li>
+    </ol></div>
+   <div class="card s5 ins"><h3>한 줄 정리</h3><dl><dt>면접에서</dt><dd class="q">"XR 실습에서 경계를 찾고, 실패에서 규칙을 세워 검증한 뒤, 양쪽에 여유를 둔 레시피로 사이클을 21% 줄였습니다. 숫자보다 이 순서가 실제 양산 공정에도 쓸 수 있는 부분이라고 생각합니다."</dd><dt>다음에 해볼 것</dt><dd>결함 상쇄(1-5)처럼 두께로 안 보이는 불량을 장비 센서 데이터로 잡는 FDC·SPC 분석.</dd></dl></div>
+  </div>
+ </section>
+
+ <p class="foot">데이터: 메타버스 XR ALD 공정실습 자율 실험(2026-11-29~30), 정재승 직접 수행 · 분석: Python(pandas, matplotlib) 노트북과 같은 원자료로 그린 차트</p>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script>
+{
+// 메뉴: 새 분석은 여기에 한 줄 추가하고 같은 data-view의 section을 만들면 됨
+const IC={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',temp:'<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',src:'<path d="M7 3h10M9 3v5l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3"/>',line:'<path d="M4 20L20 4M4 4v16h16"/>',warn:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',cube:'<path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15"/>',table:'<path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'};
+IC.flag='<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>';
+const VIEWS=[['overview','프로젝트 개요','home',0],['pulse','펄스 · 퍼지','pulse',1],['window','온도 윈도우','temp',1],['canister','소스 공급','src',1],['cycles','두께 · cycle','line',1],['cancel','결함 상쇄','warn',1],['surface','3D 공정 윈도우','cube',1],['insights','찾은 규칙 정리','bulb',1],['lit','논문 비교','book',2],['improve','사이클 단축','bolt',2],['conclusion','결론','flag',2],['data','실험 기록','table',3]];
+const GN={1:'<i>STEP 1</i>ALD 공정 실습',2:'<i>STEP 2</i>공정 개선 프로젝트',3:'<i>부록</i>'},GT={1:'STEP 1 · ALD 공정 실습',2:'STEP 2 · 공정 개선 프로젝트'};
+const NO={};{let g0=0,n=0;document.getElementById('menu').innerHTML=VIEWS.map(([id,t,ic,g])=>{let h='';if(g!==g0){g0=g;n=0;if(g)h=`<div class="mgrp">${GN[g]}</div>`;}if(g===1||g===2)NO[id]=`${g}-${++n}`;return h+`<a href="#${id}" data-go="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg><span>${t}</span>${NO[id]?`<span class="no">${NO[id]}</span>`:''}</a>`;}).join('');}
+VIEWS.forEach(([id,t,ic,g],i)=>{const sec=document.querySelector(`[data-view="${id}"]`);if(!sec)return;
+ if(GT[g]){const hd=sec.querySelector('.head>div');hd&&hd.insertAdjacentHTML('afterbegin',`<div class="crumb"><span>${GT[g]}</span>${NO[id]}</div>`);}
+ const pv=VIEWS[i-1],nx=VIEWS[i+1],lab=v=>(NO[v[0]]?NO[v[0]]+' ':'')+v[1];
+ sec.insertAdjacentHTML('beforeend',`<nav class="pn" aria-label="이전 다음">${pv?`<a href="#${pv[0]}"><small>← 이전</small>${lab(pv)}</a>`:''}${nx?`<a class="nx" href="#${nx[0]}"><small>${id==='overview'?'STEP 1부터 보기':'다음 →'}</small>${lab(nx)}</a>`:''}</nav>`);});
+
+const R=[{"run": 0, "src": 5.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 100, "th": 10.0, "gpc": 1.0, "msg": "정상", "note": "표준 실습(영상)"}, {"run": 1, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 20, "th": 2.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "자율 실습 첫 실행"}, {"run": 2, "src": 10.0, "T": 150.0, "feed": 1.0, "purge": 10.0, "cyc": 200, "th": 10.0, "gpc": 0.5, "msg": "증착이 부족합니다", "note": "TMA feed 1s (cycle 200은 제안값 기준 가정; 사용자 확인 필요). 웨이퍼 얼룩(불균일) 표시"}, {"run": 3, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "TMA feed 2s 기준 (200 cycle)"}, {"run": 4, "src": 10.0, "T": 150.0, "feed": 3.0, "purge": 10.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "TMA feed 3s"}, {"run": 5, "src": 10.0, "T": 150.0, "feed": 5.0, "purge": 10.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "TMA feed 5s"}, {"run": 6, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 1.0, "cyc": 200, "th": 40.0, "gpc": 2.0, "msg": "과증착되었습니다", "note": "TMA purge 1s - CVD 성분; 웨이퍼 탁하고 얼룩"}, {"run": 7, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 2.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "TMA purge 2s"}, {"run": 8, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 5.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "TMA purge 5s"}, {"run": 9, "src": 10.0, "T": 50.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 10.0, "gpc": 0.5, "msg": "정상적으로 증착되었습니다", "note": "Chamber 50C - 두께 절반인데 판정은 정상"}, {"run": 10, "src": 10.0, "T": 50.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 10.0, "gpc": 0.5, "msg": "정상적으로 증착되었습니다", "note": "Chamber 50C 재현 확인(Step 200 확인)"}, {"run": 11, "src": 10.0, "T": 100.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "Chamber 100C"}, {"run": 12, "src": 10.0, "T": 200.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "Chamber 200C"}, {"run": 13, "src": 10.0, "T": 250.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "Chamber 250C"}, {"run": 14, "src": 10.0, "T": 300.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 16.0, "gpc": 0.8, "msg": "정상적으로 증착되었습니다", "note": "Chamber 300C - GPC 감소 시작"}, {"run": 15, "src": 10.0, "T": 350.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 10.0, "gpc": 0.5, "msg": "정상적으로 증착되었습니다", "note": "Chamber 350C"}, {"run": 16, "src": 10.0, "T": 400.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 4.0, "gpc": 0.2, "msg": "정상적으로 증착되었습니다", "note": "Chamber 400C"}, {"run": 17, "src": 10.0, "T": 500.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 0.0, "gpc": 0.0, "msg": "증착이 되지 않았습니다", "note": "Chamber 500C"}, {"run": 18, "src": 0.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 0.0, "gpc": 0.0, "msg": "증착이 되지 않았습니다", "note": "Source1 0C - TMA 증기압 부족으로 증착 안 됨"}, {"run": 19, "src": 50.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 2000.0, "gpc": 100.0, "msg": "과증착되거나 Chamber가 오염되었습니다", "note": "Source1 50C - 대량 과증착 + 불균일 (판정 5종째)"}, {"run": 20, "src": 20.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "Source1 20C"}, {"run": 21, "src": 30.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 2000.0, "gpc": 100.0, "msg": "과증착되거나 Chamber가 오염되었습니다", "note": "Source1 30C"}, {"run": 22, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 60, "th": 6.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "cycle 60"}, {"run": 23, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 100, "th": 10.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "cycle 100"}, {"run": 24, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 140, "th": 14.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "cycle 140"}, {"run": 25, "src": 30.0, "T": 150.0, "feed": 1.0, "purge": 10.0, "cyc": 200, "th": 1000.0, "gpc": 50.0, "msg": "과증착되거나 Chamber가 오염되었습니다", "note": "E1 Source1 30C + feed 1s - feed 절반에 두께 절반; 보정 불충분"}, {"run": 26, "src": 0.0, "T": 150.0, "feed": 10.0, "purge": 10.0, "cyc": 200, "th": 0.0, "gpc": 0.0, "msg": "증착이 되지 않았습니다", "note": "E2 Source1 0C + feed 10s - 펄스로 보정 불가"}, {"run": 27, "src": 20.0, "T": 150.0, "feed": 1.0, "purge": 10.0, "cyc": 200, "th": 10.0, "gpc": 0.5, "msg": "증착이 부족합니다", "note": "E3 Source1 20C + feed 1s - 10C feed1s와 동일"}, {"run": 28, "src": 10.0, "T": 300.0, "feed": 5.0, "purge": 10.0, "cyc": 200, "th": 16.0, "gpc": 0.8, "msg": "정상적으로 증착되었습니다", "note": "E4 Chamber 300C + feed 5s - feed 늘려도 16nm 그대로 (표면 사이트 한계)"}, {"run": 29, "src": 10.0, "T": 50.0, "feed": 5.0, "purge": 10.0, "cyc": 200, "th": 10.0, "gpc": 0.5, "msg": "정상적으로 증착되었습니다", "note": "E5 Chamber 50C + feed 5s - feed 늘려도 10nm 그대로"}, {"run": 30, "src": 10.0, "T": 150.0, "feed": 1.0, "purge": 1.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "E6 feed 1s + purge 1s - 부족(x0.5)과 과증착(x2.0)이 곱해져 상쇄된 것으로 보임"}, {"run": 31, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "E7 재현성 반복 1"}, {"run": 32, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "E7 재현성 반복 2 - Run 3·31과 동일 → 결정적(노이즈 없음)"}, {"run": 33, "src": 40.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 200, "th": 2000.0, "gpc": 100.0, "msg": "과증착되거나 Chamber가 오염되었습니다", "note": "Source1 40C - 30·50C와 같은 2000nm 오염(스크린샷 확인)"}, {"run": 34, "src": 10.0, "T": 150.0, "feed": 2.0, "purge": 10.0, "cyc": 180, "th": 18.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "cycle 180 (스크린샷 확인)"}, {"run": 35, "src": 10.0, "T": 150.0, "feed": 4.0, "purge": 3.0, "cyc": 200, "th": 40.0, "gpc": 2.0, "msg": "과증착되었습니다", "note": "개선안 검증 feed4/purge3 → 과증착(스크린샷). 모델 예측(정상) 반증: 투입량↑이면 필요 퍼지↑"}, {"run": 36, "src": 10.0, "T": 150.0, "feed": 3.0, "purge": 3.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "대안 검증 feed3/purge3 → 정상(스크린샷)"}, {"run": 37, "src": 10.0, "T": 150.0, "feed": 4.0, "purge": 4.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "퍼지 규칙 확인 feed4/purge4 → 정상(스크린샷)"}, {"run": 38, "src": 10.0, "T": 150.0, "feed": 3.0, "purge": 2.0, "cyc": 200, "th": 40.0, "gpc": 2.0, "msg": "과증착되었습니다", "note": "퍼지 규칙 확인 feed3/purge2 → 과증착(스크린샷)"}, {"run": 39, "src": 10.0, "T": 150.0, "feed": 5.0, "purge": 5.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "퍼지 규칙 확인 feed5/purge5 → 정상(스크린샷)"}, {"run": 40, "src": 10.0, "T": 150.0, "feed": 3.0, "purge": 4.0, "cyc": 200, "th": 20.0, "gpc": 1.0, "msg": "정상적으로 증착되었습니다", "note": "최종안 검증 feed3/purge4 (19s) → 정상(스크린샷)"}];
+const by=Object.fromEntries(R.map(r=>[r.run,r]));
+// feed 4 s, purge 3·4·6–9 s: 같은 기준 조건, GPC 1.0
+const B0={src:10,T:150,feed:2,purge:10,cyc:200,th:20,gpc:1,msg:'정상적으로 증착되었습니다',extra:true};
+const EX={f4:{...B0,feed:4}};[3,4,6,7,8,9].forEach(p=>EX['p'+p]={...B0,purge:p});
+Object.entries(EX).forEach(([k,v])=>{v.run=k;by[k]=v;});
+const verdict=r=>r.msg.startsWith('정상')?'정상':r.msg.includes('오염')?'과증착/오염':r.msg.includes('과증착')?'과증착':r.msg.includes('부족')?'부족':'증착 안 됨';
+const VKEY={'정상':'--ok','부족':'--low','과증착':'--over','과증착/오염':'--bad','증착 안 됨':'--none'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let C={};
+const readC=()=>{const s=getComputedStyle(document.documentElement);['--bg','--ink','--mut','--line','--grid','--blue','--ok','--low','--over','--bad','--none','--okz','--badz','--lowz','--panel2'].forEach(k=>C[k]=s.getPropertyValue(k).trim());};
+const vc=r=>C[VKEY[verdict(r)]];
+const cond=r=>`캐니스터 ${r.src}°C · Chamber ${r.T}°C<br>feed ${r.feed}s · purge ${r.purge}s · ${r.cyc} cycle<br>두께 ${r.th} nm · GPC ${r.gpc.toFixed(2)} Å`;
+const tip=r=>r.extra?`<b>${esc(verdict(r))}</b><br>${cond(r)}`:`<b>Run ${r.run}</b> · ${esc(verdict(r))}<br>${cond(r)}<br><span style="font-size:11px">${esc(r.note)}</span>`;
+const base=(xt,yt,extra={})=>({paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter, Noto Sans KR, sans-serif',size:12.5,color:C['--mut']},margin:{l:54,r:14,t:10,b:48},showlegend:false,barcornerradius:8,hoverlabel:{bgcolor:'#fff',bordercolor:'#e4e0fb',font:{color:C['--ink'],size:13,family:'Inter, Noto Sans KR, sans-serif'}},...extra,xaxis:soft({title:{text:xt}},extra.xaxis),yaxis:soft({title:{text:yt},rangemode:'tozero'},extra.yaxis)});
+const soft=(a,b={})=>({gridcolor:C['--grid'],zeroline:false,showline:false,ticks:'',fixedrange:true,tickfont:{color:C['--mut']},title:{font:{color:C['--mut'],size:12.5}},...a,...b,...(b.title?{title:{font:{color:C['--mut'],size:12.5},...b.title}}:{})});
+const cfg={responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d','toggleSpikelines']};
+const zone=(x0,x1,ok,label)=>({type:'rect',xref:'x',yref:'paper',x0,x1,y0:0,y1:1,fillcolor:C[ok?'--okz':'--badz'],line:{width:0},layer:'below',label:{text:label,textposition:'top center',font:{size:12,color:ok?C['--ok']:C['--over']}}});
+const note=(x,y,t,ax,ay)=>({x,y,text:t,showarrow:true,ax,ay,arrowcolor:'#b9b3e6',arrowwidth:1.2,arrowhead:0,font:{size:12,color:C['--ink']},bgcolor:'rgba(255,255,255,.95)',bordercolor:'#e4e0fb',borderpad:6,align:'left'});
+const GRAD={type:'vertical',colorscale:[[0,'rgba(108,92,231,0)'],[1,'rgba(108,92,231,.30)']]};
+const halo=(xs,ys,cs,size=24)=>({x:xs,y:ys,mode:'markers',marker:{size,color:cs,opacity:.18,line:{width:0}},hoverinfo:'skip'});
+const curve=(runs,xk,yk='gpc',fill=true)=>{const rs=runs.map(i=>by[i]).sort((a,b)=>a[xk]-b[xk]);const xs=rs.map(r=>r[xk]),ys=rs.map(r=>r[yk]),cs=rs.map(vc);return[{x:xs,y:ys,mode:'lines',line:{color:C['--blue'],width:3,shape:'linear'},fill:fill?'tozeroy':'none',fillgradient:fill?GRAD:undefined,fillcolor:'rgba(108,92,231,.12)',hoverinfo:'skip'},halo(xs,ys,cs),{x:xs,y:ys,mode:'markers',marker:{size:11,color:cs,line:{color:'#fff',width:2.5}},hovertemplate:rs.map(tip).map(t=>t+'<extra></extra>')}];};
+const interp=(x,xs,ys)=>{if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(ys[i]-ys[i-1])*(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[ys.length-1];};
+const Tr=[9,11,3,12,13,14,15,16,17],Fr=[2,3,4,5];
+const Tx=Tr.map(i=>by[i].T),Tf=Tr.map(i=>by[i].gpc),Fx=Fr.map(i=>by[i].feed),Ff=Fr.map(i=>by[i].gpc);
+const gT=[],gF=[];for(let t=50;t<=500;t+=5)gT.push(t);for(let f=1;f<=5.0001;f+=0.1)gF.push(+f.toFixed(1));
+const Z=gF.map(f=>gT.map(t=>interp(t,Tx,Tf)*interp(f,Fx,Ff)));
+const good=gF.map((f,j)=>gT.map((t,i)=>(Math.abs(Z[j][i]-1)<=0.05&&f>=2)?1:null));
+
+const CH={
+ cHero:()=>win(), c3:()=>win(true),
+ c1:()=>[curve([2,3,4,'f4',5],'feed'),base('TMA feed 시간 (s)','GPC (Å/cycle)',{shapes:[zone(0.6,1.5,false,'부족'),zone(1.5,5.4,true,'포화 (자기제한)')],xaxis:{title:{text:'TMA feed 시간 (s)'},range:[0.6,5.4],tickvals:[1,2,3,4,5],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'GPC (Å/cycle)'},range:[0,1.5],gridcolor:C['--grid'],zeroline:false,fixedrange:true},annotations:[note(1,0.5,'1 s: 0.5 Å/cycle<br>표면 반응 미완료',70,30)]})],
+ c2:()=>[curve([6,7,'p3','p4',8,'p6','p7','p8','p9',3],'purge'),base('TMA purge 시간 (s)','GPC (Å/cycle)',{shapes:[zone(0.4,1.5,false,'CVD'),zone(1.5,10.6,true,'정상 ALD')],xaxis:{title:{text:'TMA purge 시간 (s)'},range:[0.4,10.6],tickvals:[1,2,3,4,5,6,7,8,9,10],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'GPC (Å/cycle)'},range:[0,2.5],gridcolor:C['--grid'],zeroline:false,fixedrange:true},annotations:[note(1,2,'1 s: 2.0 Å/cycle (과증착)<br>TMA + H₂O 기상 반응',90,10),note(5,1,'양산 후보 3–5 s',30,45)]})],
+ c4:()=>{const can=[18,3,20,21,33,19].map(i=>by[i]);return[[{x:can.map(r=>r.src),y:can.map(r=>Math.max(r.th,1.2)),type:'bar',width:6.5,marker:{color:can.map(vc),line:{width:0}},text:can.map(r=>r.th+' nm'),textposition:'outside',textfont:{color:C['--ink'],size:13},cliponaxis:false,hovertemplate:can.map(tip).map(t=>t+'<extra></extra>')}],base('캐니스터(Source1) 온도 (°C)','두께 (nm, 로그축)',{shapes:[zone(5,25,true,'정상 10–20 °C')],xaxis:{title:{text:'캐니스터(Source1) 온도 (°C)'},range:[-7,57],tickvals:[0,10,20,30,40,50],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'두께 (nm, 로그축)'},type:'log',range:[0,4.5],gridcolor:C['--grid'],fixedrange:true},margin:{l:54,r:14,t:26,b:48}})];},
+ c5:()=>[[{x:[0,210],y:[0,21],mode:'lines',line:{color:'#b9b0f5',width:2,dash:'dot'},hoverinfo:'skip'},...curve([1,22,23,24,34,3],'cyc','th',false).slice(1)],base('cycle 수','두께 (nm)',{xaxis:{title:{text:'cycle 수'},range:[0,215],tickvals:[0,20,60,100,140,180,200],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'두께 (nm)'},range:[0,23],gridcolor:C['--grid'],zeroline:false,fixedrange:true},annotations:[{x:8,y:20,xanchor:'left',showarrow:false,text:'y = 0.100·x + 0.00<br>GPC 1.00 Å/cycle · R² = 1.000',font:{size:13,color:C['--ink']},bgcolor:'#fff',bordercolor:C['--line'],borderpad:6,align:'left'}]})],
+ c6:()=>{const cr=[3,2,6,30].map(i=>by[i]);const lab=['기준<br>feed 2 s · purge 10 s','feed 1 s<br>(부족)','purge 1 s<br>(CVD)','feed 1 s + purge 1 s<br>(결함 2개)'];return[[{x:lab,y:cr.map(r=>r.gpc),type:'bar',width:.55,marker:{color:cr.map(vc),line:{width:0},pattern:{shape:['','','','/'],fgcolor:'rgba(255,255,255,.55)',size:9,solidity:.3}},text:cr.map(r=>r.gpc.toFixed(1)+' Å'),textposition:'outside',textfont:{color:C['--ink'],size:14},cliponaxis:false,hovertemplate:cr.map(tip).map(t=>t+'<extra></extra>')}],base('','GPC (Å/cycle)',{xaxis:{gridcolor:C['--grid'],fixedrange:true,tickfont:{size:12}},yaxis:{title:{text:'GPC (Å/cycle)'},range:[0,2.45],gridcolor:C['--grid'],zeroline:false,fixedrange:true},shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:1,y1:1,line:{color:'#b9b0f5',width:1.5,dash:'dot'}}],margin:{l:54,r:14,t:10,b:70},annotations:[note(3,1.25,'0.5 × 2.0 = 1.0<br>두께만 보면 정상',20,-75)]})];},
+ c7:()=>surf3(true),
+ cMapMini:()=>surf3(false),
+ cImp:()=>{const rs=R.filter(r=>r.T===150&&r.src>=10&&r.src<=20&&r.cyc>=100);
+  const shapes=[{type:'path',path:'M 1.5 0.5 L 5.8 4.8 L 5.8 0 L 1.5 0 Z',fillcolor:C['--badz'],line:{width:0},layer:'below'},
+   {type:'rect',x0:0.4,x1:1.5,y0:0,y1:11,fillcolor:C['--lowz'],line:{width:0},layer:'below'},
+   {type:'line',x0:1.5,y0:1.5,x1:5.8,y1:5.8,line:{color:'#b9b0f5',width:1.5,dash:'dot'}}];
+  const jx=rs.map(r=>r.feed+(r.run%3-1)*0.04),jy=rs.map(r=>r.purge+(r.run%2?0.08:-0.08));const tr=[halo(jx,jy,rs.map(vc),26),{x:jx,y:jy,mode:'markers',marker:{size:12,color:rs.map(vc),line:{color:'#fff',width:2.5}},hovertemplate:rs.map(tip).map(t=>t+'<extra></extra>')},
+   {x:[3],y:[4],mode:'markers',marker:{size:32,color:'rgba(0,0,0,0)',line:{color:'#f5a524',width:3}},hoverinfo:'skip'}];
+  return[tr,base('TMA feed 시간 (s)','TMA purge 시간 (s)',{shapes,xaxis:{title:{text:'TMA feed 시간 (s)'},range:[0.4,5.8],tickvals:[1,2,3,4,5],gridcolor:C['--grid'],zeroline:false,fixedrange:true},yaxis:{title:{text:'TMA purge 시간 (s)'},range:[0,10.8],tickvals:[1,2,3,4,5,6,7,8,9,10],gridcolor:C['--grid'],zeroline:false,fixedrange:true},
+   annotations:[note(2,10,'표준 2/10 s (24 s)',70,20),note(4,3,'1차안 4/3 s → 과증착',80,30),note(3,4,'최종안 3/4 s (19 s)',-60,-55),{x:5.5,y:5.5,text:'purge = feed',showarrow:false,font:{size:11.5,color:C['--mut']},yshift:12},{x:4.9,y:1.2,text:'과증착 영역',showarrow:false,font:{size:12.5,color:C['--over']}},{x:0.95,y:9.6,text:'부족',showarrow:false,font:{size:12.5,color:C['--low']}}]})];},
+ cLit:()=>{const lit=[[80,0.9,'Kim 2022','square'],[150,1.1,'Kim 2022','square'],[250,1.1,'Kim 2022','square'],[100,1.14,'Robinson 2025','triangle-up'],[160,1.27,'Robinson 2025','triangle-up'],[210,1.13,'Robinson 2025','triangle-up'],[300,0.9,'Puurunen 2005','diamond']];
+  const tr=[...curve(Tr,'T'),{x:lit.map(l=>l[0]),y:lit.map(l=>l[1]),mode:'markers',marker:{size:12,symbol:lit.map(l=>l[3]),color:'#fff',line:{color:'#f5a524',width:2.2}},hovertemplate:lit.map(l=>`<b>${l[2]}</b><br>${l[0]} °C · ${l[1]} Å/cycle<extra></extra>`)}];
+  return[tr,base('Chamber(기판) 온도 (°C)','GPC (Å/cycle)',{shapes:[zone(75,275,true,'XR ALD 윈도우'),{type:'line',x0:300,x1:300,yref:'paper',y0:0,y1:1,line:{color:'#b9b0f5',width:1.5,dash:'dot'}}],xaxis:{title:{text:'Chamber(기판) 온도 (°C)'},range:[25,525],dtick:innerWidth<560?100:50,gridcolor:C['--grid'],zeroline:false,fixedrange:true},yaxis:{title:{text:'GPC (Å/cycle)'},range:[0,1.55],gridcolor:C['--grid'],zeroline:false,fixedrange:true},
+   annotations:[note(160,1.27,'Robinson 2025: 1.27 Å',60,-20),note(80,0.9,'Kim 2022: 80 °C 0.9 Å',-10,50),{x:305,y:1.32,xanchor:'left',text:'TMA 열분해 시작<br>(Puurunen 2005)',showarrow:false,font:{size:11.5,color:C['--mut']},align:'left'}]})];}
+};
+function win(full){return[curve(Tr,'T'),base('Chamber 온도 (°C)','GPC (Å/cycle)',{shapes:[zone(75,275,true,'ALD 윈도우 100–250 °C')],xaxis:{title:{text:'Chamber 온도 (°C)'},range:[25,525],dtick:innerWidth<560?100:50,gridcolor:C['--grid'],zeroline:false,fixedrange:true},yaxis:{title:{text:'GPC (Å/cycle)'},range:[0,1.35],gridcolor:C['--grid'],zeroline:false,fixedrange:true},annotations:[note(50,0.5,'저온: 반응 불완전',30,40),note(350,0.5,'판정은 "정상"인데<br>두께 50% 감소',50,-60)]})];}
+function surf3(full){const ax3=t=>({title:{text:t,font:{size:12,color:C['--mut']}},backgroundcolor:'#faf9ff',showbackground:true,gridcolor:'#e4e0fb',zerolinecolor:C['--line'],color:C['--mut']});
+ const Zg=gF.map((f,j)=>gT.map((t,i)=>good[j][i]?Z[j][i]+0.006:null));
+ const pt=(x,y,t,sym,col,pos,hv)=>({type:'scatter3d',x:[x],y:[y],z:[1.03],mode:'markers',marker:{size:7,symbol:sym,color:col,line:{color:'#2b2370',width:1.5}},hovertemplate:hv+'<extra></extra>'});
+ return[[{type:'surface',x:gT,y:gF,z:Z,colorscale:[[0,'#efecfb'],[1,'#d9d2fa']],cmin:0,cmax:1,showscale:false,lighting:{ambient:.9,diffuse:.35,specular:.05,roughness:.9},contours:{z:{show:true,color:'#cbc3f5',width:1,start:.2,end:.8,size:.2}},hovertemplate:'온도 %{x} °C · feed %{y:.1f} s<br>GPC %{z:.2f} Å<extra></extra>'},
+  {type:'surface',x:gT,y:gF,z:Zg,colorscale:[[0,'#6c5ce7'],[1,'#6c5ce7']],showscale:false,lighting:{ambient:.85,diffuse:.45,specular:.15},hovertemplate:'<b>정상 영역</b><br>온도 %{x} °C · feed %{y:.1f} s<br>GPC %{z:.2f} Å<extra></extra>'},
+  pt(150,2,'기준 2 s','circle','#fff','bottom center','<b>기준 레시피</b><br>150 °C · feed 2 s · purge 10 s'),
+  pt(150,3,'최종안 3 s','diamond','#f5a524','top center','<b>최종안 (XR 검증, Run 40)</b><br>150 °C · feed 3 s · purge 4 s'),
+  {type:'scatter3d',x:[175],y:[4.6],z:[1.22],mode:'text',text:['<b>정상 영역</b> GPC 1.0 ± 5%'],textfont:{size:13,color:'#4f3fd0'},hoverinfo:'skip'}],
+ {paper_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter, Noto Sans KR, sans-serif',size:12,color:C['--mut']},margin:{l:0,r:0,t:0,b:0},showlegend:false,hoverlabel:{bgcolor:'#fff',bordercolor:'#e4e0fb',font:{color:C['--ink']}},
+  scene:{xaxis:ax3('Chamber 온도 (°C)'),yaxis:ax3('TMA feed (s)'),zaxis:{...ax3('GPC (Å/cycle)'),range:[0,1.3],tickvals:[0.5,1]},camera:{eye:innerWidth<600?{x:-1.9,y:-2.1,z:1.2}:{x:-1.3,y:-1.45,z:.85},center:{x:.04,y:0,z:-.1}},aspectmode:'manual',aspectratio:{x:1.5,y:1,z:.6},annotations:[{x:150,y:2,z:1.03,text:'기준 2 s',ax:-60,ay:30,showarrow:true,arrowcolor:'#2b2370',arrowwidth:1.2,arrowhead:0,font:{size:12.5,color:C['--ink']},bgcolor:'rgba(255,255,255,.95)',bordercolor:'#e4e0fb',borderpad:5},{x:150,y:3,z:1.03,text:'최종안 3 s',ax:-70,ay:-30,showarrow:true,arrowcolor:'#c27c00',arrowwidth:1.2,arrowhead:0,font:{size:12.5,color:C['--ink']},bgcolor:'rgba(255,255,255,.95)',bordercolor:'#ffd9a3',borderpad:5}]}}];}
+
+const drawn=new Set();
+const render=id=>{const el=document.getElementById(id);if(!el||!window.Plotly)return;const [d,l]=CH[id]();Plotly.react(el,d,l,cfg);drawn.add(id);};
+const show=()=>{let v=(location.hash||'#overview').slice(1);if(v==='map')v='surface';if(!VIEWS.some(x=>x[0]===v))v='overview';
+ document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+ document.querySelectorAll('[data-go]').forEach(a=>{a.classList.toggle('on',a.dataset.go===v);if(a.dataset.go===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ const on=document.querySelector('[data-go].on');on&&on.scrollIntoView&&innerWidth<=820&&on.scrollIntoView({block:'nearest',inline:'center'});
+ document.querySelectorAll(`[data-view="${v}"] .chart`).forEach(c=>{try{render(c.id)}catch(e){console.error(e)}});
+ window.scrollTo(0,0);};
+addEventListener('hashchange',show);
+
+// 판정 분포, 범례, 표
+const start=()=>{readC();
+ const cnt={};R.forEach(r=>cnt[verdict(r)]=(cnt[verdict(r)]||0)+1);const mx=Math.max(...Object.values(cnt));
+ const dist=document.getElementById('dist');if(dist)dist.innerHTML=Object.keys(VKEY).map(k=>`<div class="bar"><span>${k}</span><i style="width:${(cnt[k]||0)/mx*100}%;background:${C[VKEY[k]]}"></i><span>${cnt[k]||0}</span></div>`).join('');
+ document.querySelectorAll('.lg').forEach(e=>e.innerHTML=Object.keys(VKEY).map(k=>`<span><i class="lamp" style="background:${C[VKEY[k]]}"></i>${k}</span>`).join(''));
+ let f='전체';const fl=document.getElementById('filt');
+ const tb=()=>{const rows=R.filter(r=>f==='전체'||verdict(r)===f);document.getElementById('cnt').innerHTML=`<b>${rows.length}</b> / ${R.length} runs`;
+  document.getElementById('tb').innerHTML=rows.map(r=>`<tr><td class="n">${r.run}</td><td class="n">${r.src}</td><td class="n">${r.T}</td><td class="n">${r.feed}</td><td class="n">${r.purge}</td><td class="n">${r.cyc}</td><td class="n">${r.th}</td><td class="n">${r.gpc.toFixed(2)}</td><td class="v"><i class="lamp" style="background:${C[VKEY[verdict(r)]]}"></i>${esc(verdict(r))}</td><td class="note">${esc(r.note)}</td></tr>`).join('');
+  fl.innerHTML=['전체',...Object.keys(VKEY)].map(k=>`<button type="button" aria-pressed="${k===f}" data-f="${k}">${k}${k==='전체'?'':' '+(cnt[k]||0)}</button>`).join('');};
+ fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;tb();}});tb();
+ show();};
+if(window.Plotly)start();else addEventListener('load',start);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>document.querySelectorAll('section:not([hidden]) .chart').forEach(c=>{try{render(c.id)}catch(e){}}),250)});
+}
+</script>
+
+</body>
+</html>
