@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="리프트오프 아세톤에 계면활성제 함유 세정제 7X를 1 vol% 넣어 PI 위 Cr 잔류 금속을 3.6%에서 0.27%로 줄인 졸업작품 연구">
+<meta name="description" content="리프트오프 아세톤에 계면활성제 함유 세정제 7X를 넣어 금속 잔해 재부착을 줄이고, 금속·기판 조합별 농도 반응을 정량화한 졸업작품 연구">
 <title>리프트오프 재부착 억제</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -142,19 +142,20 @@ h2.sec{font-size:17px;margin:4px 0 12px}
 .home{display:block;font-size:13px;font-weight:600;color:#4f3fd0;text-decoration:none;padding:6px 12px;margin:-8px 0 8px;border-radius:10px}.home:hover{background:#f3f1ff}
 .fig{margin:6px 0 0}
 .fig img{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
-.fig figcaption{font-size:12.5px;color:var(--mut);margin-top:8px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
-.pair span{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles figure{margin:0}
+.tiles img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.tiles figcaption{font-size:12.5px;color:var(--mut);margin-top:5px;display:flex;align-items:center;gap:6px}
+.tiles figcaption i{width:8px;height:8px;border-radius:50%;flex:none}
 .pill{display:inline-block;font:600 11.5px Inter,"Noto Sans KR",sans-serif;border-radius:6px;padding:2px 8px;vertical-align:1px}
-.pill.g{background:#dcf7ef;color:#0f8a6a}.pill.x{background:#ffe8ee;color:#c2255c}.pill.h{background:#fff4dc;color:#a76a00}
+.pill.g{background:#ece9ff;color:#4f3fd0}.pill.x{background:#ffe8ee;color:#c2255c}.pill.h{background:#fff4dc;color:#a76a00}
 .note{background:#faf9ff;border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--mut);margin-top:10px}
 .note b{color:var(--ink)}
-.rules.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:1100px){.rules.r3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.rules.r3{grid-template-columns:minmax(0,1fr)}}
-ul.dot{margin:6px 0 0;padding-left:18px}ul.dot li{margin:5px 0}
-@media(max-width:820px){.home{margin:0 0 4px;padding:2px 0}}
-@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+.kpis.row{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none}
+.chart.xl{height:560px}
+@media(max-width:1100px){.kpis.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.home{margin:0 0 4px;padding:2px 0}.chart.xl{height:620px}.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -169,7 +170,7 @@ ul.dot{margin:6px 0 0;padding-left:18px}ul.dot li{margin:5px 0}
 
 <main>
  <section data-view="overview">
-  <div class="head"><div><h1>리프트오프 금속 잔해 재부착 억제</h1><p class="sub">리프트오프 아세톤에 세정제 7X를 1 vol%만 넣어, 장비와 공정 순서는 그대로 두고 떨어진 금속 조각이 다시 붙는 문제를 줄인 연구</p></div>
+  <div class="head"><div><h1>리프트오프 금속 잔해 재부착 억제</h1><p class="sub">리프트오프 아세톤에 계면활성제가 든 세정제 7X를 넣어 금속 조각이 다시 붙는 것을 줄이고, 그 효과가 금속·기판 조합마다 어떻게 달라지는지 정량화한 연구</p></div>
    <div class="chips"><span class="chip">졸업작품 본선 <b>장려상</b></span><span class="chip">ACS AMI <b>투고 준비</b></span><span class="chip"><b>2026.03 – 11</b></span></div></div>
   <div class="grid">
    <div class="card s12"><h3>프로젝트 흐름</h3><p class="cap">진행한 순서 그대로 · 누르면 그 단계로 이동</p>
@@ -177,32 +178,28 @@ ul.dot{margin:6px 0 0;padding-left:18px}ul.dot li{margin:5px 0}
      <div class="fg"><p class="fgh"><i>STEP 1</i>문제 정의</p>
       <div class="fs">
        <a href="#problem"><b>1 · 재부착 문제</b>떨어진 금속 조각이 다시 붙어 단락·오염</a>
-       <a href="#gap"><b>2 · 연구 공백</b>기존 방법은 이미 떨어진 잔해를 못 막음</a>
-       <a href="#method"><b>3 · 실험 설계</b>용액에 첨가제만 넣고 금속·기판·농도 비교</a>
+       <a href="#gap"><b>2 · 연구 공백</b>이미 떨어진 잔해의 재부착을 막는 방법 없음</a>
+       <a href="#method"><b>3 · 실험 설계</b>금속 4 × 기판 2 × 7X 농도 5단계</a>
       </div></div>
      <div class="fg"><p class="fgh"><i>STEP 2</i>결과와 검증</p>
       <div class="fs">
-       <a href="#result"><b>4 · 핵심 결과</b>PI 위 Cr 잔류 3.6% → 0.27%</a>
-       <a href="#verify"><b>5 · 검증</b>패턴 조건, 물 대조군, 전기, XPS</a>
-       <a href="#trouble"><b>6 · 문제 해결</b>패턴 파손, 재현성, 해석 과장 바로잡기</a>
+       <a href="#result"><b>4 · 농도 반응</b>Cr·Al 단조 감소, Au·Cu V자</a>
+       <a href="#pattern"><b>5 · 조건 검증</b>패드 밀도, 선폭, 용액 재사용</a>
+       <a href="#check"><b>6 · 원인·소자 검증</b>물 대조군, 인접 라인 I–V, XPS</a>
       </div></div>
     </div></div>
-   <div class="s3 kpis">
-    <div class="card kpi"><div class="l">잔류 금속 면적 (PI 위 Cr)</div><div class="v">−93%</div><div class="d">3.6% → 0.27% · 독립 시편 평균</div></div>
-    <div class="card kpi"><div class="l">첨가량</div><div class="v">1 vol%</div><div class="d">아세톤 100 mL에 7X 1 mL</div></div>
-    <div class="card kpi"><div class="l">인접 라인 단락 (40 μm 간격)</div><div class="v">4/4 → 0/4</div><div class="d w">Cr·Au 예비 측정</div></div>
-    <div class="card kpi"><div class="l">XPS Na 잔류</div><div class="v">0/8 지점</div><div class="d">8곳 모두 검출한계 미만</div></div>
-   </div>
-   <div class="card" style="grid-column:span 9"><h3>같은 패턴, 리프트오프 용액만 다르게</h3><p class="cap">PI 위 Cr 패턴 광학현미경 · 왼쪽 아세톤만, 오른쪽 7X 1 mL 첨가</p>
-    <figure class="fig"><img src="img/om.jpg" alt="광학현미경 사진. 아세톤만 쓴 왼쪽은 패드 사이에 금속 조각이 붙어 있고, 7X 1 mL을 넣은 오른쪽은 깨끗함" loading="lazy"></figure>
-    <div class="pair" style="margin-top:12px"><div><figure class="fig"><img src="img/sem.jpg" alt="같은 표면 SEM 사진. 아세톤만은 10 μm 크기 금속 잔해가 보이고 7X 1 mL은 보이지 않음" loading="lazy"><figcaption>같은 표면 SEM · 아세톤만(잔해 보임) vs 7X 1 mL</figcaption></figure></div>
-     <div><figure class="fig"><img src="img/lion.jpg" alt="7X 1 mL 조건으로 만든 PI 위 Cr 한양대 사자 로고 패턴, 잔해 없이 깨끗함" loading="lazy" style="max-height:300px;width:auto;margin:auto"><figcaption>7X 1 mL로 만든 사자 로고 패턴 (PI 위 Cr)</figcaption></figure></div></div></div>
-   <div class="card s12"><h3>핵심 발견</h3>
-    <ol class="find">
-     <li><span><b>1 mL만 넣어도 잔류 금속 93% 감소</b>PI 위 Cr 3.6 ± 1.2% → 0.27 ± 0.24%. 장비와 공정 순서는 그대로. <a href="#result">4 보기</a></span></li>
-     <li><span><b>금속마다 농도 반응이 다름</b>Cr·Al은 더 넣어도 계속 낮게 유지, Au·Cu는 1 mL에서 최소 후 다시 증가(V자). 그래서 첨가량은 재료별로 골라야 함. <a href="#result">4 보기</a></span></li>
-     <li><span><b>물 때문이 아님</b>7X에 든 만큼의 물(0.8 mL)만 넣으면 잔류가 줄지 않음. <a href="#verify">5 보기</a></span></li>
-     <li><span><b>전기적으로도 차이</b>40 μm 간격 인접 라인이 아세톤만에선 4쌍 모두 연결, 7X 1 mL에선 모두 1 GΩ 이상(예비). <a href="#verify">5 보기</a></span></li>
+   <div class="card s8"><h3>금속·기판별 7X 농도에 따른 잔류 금속 면적률</h3><p class="cap">아세톤 100 mL당 7X 첨가량 · 평균 ± SD, 독립 시편 3장 · 점에 마우스를 올리면 값</p><div id="cOv" class="chart xl"></div></div>
+   <div class="card s4"><h3>같은 패턴, 용액만 다르게</h3><p class="cap">PI 위 Cr · 위 광학현미경, 아래 SEM</p>
+    <div class="tiles">
+     <figure><img src="img/t_om0.jpg" alt="아세톤만 쓴 Cr 패드 광학현미경 사진, 패드 사이에 금속 조각이 붙어 있음" loading="lazy"><figcaption><i style="background:#f25f7a"></i>아세톤만</figcaption></figure>
+     <figure><img src="img/t_om1.jpg" alt="7X 1 mL을 넣은 Cr 패드 광학현미경 사진, 잔해 없음" loading="lazy"><figcaption><i style="background:#6c5ce7"></i>7X 1 mL</figcaption></figure>
+     <figure><img src="img/t_sem0.jpg" alt="아세톤만 쓴 표면 SEM 사진, 10 μm 크기 금속 잔해 두 개" loading="lazy"><figcaption><i style="background:#f25f7a"></i>아세톤만</figcaption></figure>
+     <figure><img src="img/t_sem1.jpg" alt="7X 1 mL 표면 SEM 사진, 잔해 없음" loading="lazy"><figcaption><i style="background:#6c5ce7"></i>7X 1 mL</figcaption></figure>
+    </div>
+    <ol class="find" style="margin-top:12px">
+     <li><span><b>1 mL에서 크게 감소</b>PI 위 Cr 3.6 → 0.27% (−93%)</span></li>
+     <li><span><b>금속마다 반응이 다름</b>Cr·Al은 계속 낮게, Au·Cu는 1 mL 최소 후 반등</span></li>
+     <li><span><b>물 때문 아님, 단락도 줄어듦</b>물 대조군 변화 없음, 인접 라인 단락 4/4 → 0/4</span></li>
     </ol></div>
   </div>
  </section>
@@ -210,14 +207,14 @@ ul.dot{margin:6px 0 0;padding-left:18px}ul.dot li{margin:5px 0}
  <section data-view="problem" hidden>
   <div class="head"><div><h1>리프트오프와 재부착 문제</h1><p class="sub">PR을 녹여 필요 없는 금속을 떼어낼 때, 떨어진 조각이 다시 붙는다</p></div></div>
   <div class="grid">
-   <div class="card s8"><h3>아세톤만 vs 아세톤 + 계면활성제</h3><p class="cap">왼쪽: 떨어진 금속 조각이 패턴과 기판에 다시 붙음 · 오른쪽: 계면활성제가 조각을 감싸 떠 있게 함(제안한 개념)</p>
+   <div class="card s7"><h3>아세톤만 vs 아세톤 + 계면활성제</h3><p class="cap">왼쪽: 떨어진 금속 조각이 패턴과 기판에 다시 붙음 · 오른쪽: 계면활성제가 조각을 감싸 떠 있게 함 (제안한 개념)</p>
     <figure class="fig"><img src="img/concept.jpg" alt="개념도. 아세톤만 쓰면 금속 잔해가 전극과 기판에 다시 붙고, 계면활성제를 넣으면 잔해가 계면활성제에 둘러싸여 표면과 반발함" loading="lazy"></figure></div>
-   <div class="card s4 ins"><h3>왜 문제인가</h3><dl>
+   <div class="card s5"><h3>아세톤만 썼을 때 남는 잔해</h3><p class="cap">7X 0 mL · 금속·기판별 잔류 금속 면적률 (평균 ± SD)</p><div id="cBase" class="chart"></div></div>
+   <div class="card s6 ins"><h3>왜 문제인가</h3><dl>
     <dt>리프트오프</dt><dd>PR 패턴 위에 금속을 증착한 뒤 PR을 녹여 필요 없는 금속을 떼어내는 패터닝. 식각이 어려운 금속도 쓸 수 있고 하부층을 식각액에 노출하지 않아 PI 같은 유연 기판에 많이 씀.</dd>
-    <dt>재부착</dt><dd>용액에 떠 있던 금속 조각이 패드와 노출된 기판에 다시 붙음. 아세톤처럼 빨리 마르는 용매에서는 떼어내기 어려움.</dd>
-    <dt>결과</dt><dd>인접 배선 사이에 붙으면 단락과 입자 오염 → 수율 저하.</dd>
-    <dt>PI가 더 불리</dt><dd>아세톤만 썼을 때 Cr 잔류: PI 3.6%, Si 0.62%. PI는 표면이 거칠고 물러서 잔해가 더 남음.</dd></dl></div>
-   <div class="card s12 ins"><h3>면접 포인트</h3><dl><dt>시작한 계기</dt><dd class="q">"연구실에서 PI 위 유연 전극을 만들 때 리프트오프에서 떨어진 금속 조각이 다시 붙는 문제가 있었습니다. 아이디어는 사수님이 제안했고, 저희 팀은 장비나 공정 순서를 바꾸지 않고 용액에 첨가제만 넣어 이를 막을 수 있는지 정량으로 확인했습니다."</dd></dl></div>
+    <dt>재부착</dt><dd>용액에 떠 있던 금속 조각이 패드와 노출된 기판에 다시 붙음. 아세톤처럼 빨리 마르는 용매에서는 떼어내기 어려움. 인접 배선 사이에 붙으면 단락·입자 오염 → 수율 저하.</dd>
+    <dt>그래프에서 보이는 것</dt><dd>Cr·Al·Cu는 PI에서 잔해가 더 많음(Cr: PI 3.6%, Si 0.62%). PI는 표면이 거칠고 물러서 잔해가 잘 안 떨어짐. Au만 Si가 더 높게 나와 아직 설명하지 못함.</dd></dl></div>
+   <div class="card s6 ins"><h3>면접 포인트</h3><dl><dt>시작한 계기</dt><dd class="q">"연구실에서 PI 위 유연 전극을 만들 때 리프트오프에서 떨어진 금속 조각이 다시 붙는 문제가 있었습니다. 아이디어는 사수님이 제안했고, 저희 팀은 장비나 공정 순서를 바꾸지 않고 용액에 첨가제만 넣어 이를 막을 수 있는지 정량으로 확인했습니다."</dd></dl></div>
   </div>
  </section>
 
@@ -257,43 +254,62 @@ ul.dot{margin:6px 0 0;padding-left:18px}ul.dot li{margin:5px 0}
  </section>
 
  <section data-view="result" hidden>
-  <div class="head"><div><h1>핵심 결과</h1><p class="sub">1 mL에서 잔류 금속이 크게 줄고, 금속에 따라 농도 반응이 두 가지로 갈림</p></div>
-   <div class="chips"><span class="chip">PI 위 Cr <b>−93%</b></span><span class="chip">n = <b>3</b> (독립 시편)</span></div></div>
+  <div class="head"><div><h1>금속·기판별 농도 반응</h1><p class="sub">모든 조합에서 1 mL에 크게 줄고, 그 뒤 Cr·Al은 낮게 유지되지만 Au·Cu는 다시 늘어난다</p></div>
+   <div class="chips"><span class="chip">금속 <b>4종</b> × 기판 <b>2종</b></span><span class="chip">n = <b>3</b> (독립 시편)</span></div></div>
   <div class="grid">
-   <div class="card s6"><h3>PI 위 Cr 잔류 금속 면적률</h3><p class="cap">평균 ± SD, 독립 시편 3장 · 아세톤만 vs 7X 1 mL</p><div id="cCr" class="chart"></div></div>
-   <div class="card s6"><h3>금속별 농도 반응</h3><p class="cap">원고 본문 기준 · 세부 그래프는 논문 게재 후 공개</p>
-    <div class="scroll"><table><thead><tr><th>금속</th><th>경향</th><th>1 mL에서</th></tr></thead><tbody>
-     <tr><td>Cr</td><td><span class="pill g">단조 감소</span></td><td style="white-space:normal">두 기판 모두 급감, 더 넣어도 오차 범위 안</td></tr>
-     <tr><td>Al</td><td><span class="pill g">단조 감소</span></td><td style="white-space:normal">두 기판 모두 급감, 이후 비슷한 수준 유지</td></tr>
-     <tr><td>Au</td><td><span class="pill x">V자</span></td><td style="white-space:normal">두 기판 모두 1 mL에서 최소, 고농도에서 다시 증가</td></tr>
-     <tr><td>Cu</td><td><span class="pill x">V자</span></td><td style="white-space:normal">PI에서 1 mL 최소 후 증가, Si는 반등이 작음</td></tr>
-    </tbody></table></div>
-    <div class="note"><b>그래서 1 mL</b> Cr·Al은 1 mL에서 감소가 거의 끝나고, Au·Cu(PI)는 1 mL가 최소점. 네 금속 모두에서 효과가 나는 가장 적은 양이라 1 mL(약 1 vol%)를 최적 조건으로 정함.</div></div>
+   <div class="card s12"><h3>7X 첨가량별 잔류 금속 면적률</h3><p class="cap">평균 ± SD · Au는 반등을 확인한 5 mL에서 중단 · 점에 마우스를 올리면 값</p><div id="cConc" class="chart xl"></div></div>
+   <div class="card s6"><h3>1 mL에서의 감소율</h3><p class="cap">(0 mL − 1 mL) ÷ 0 mL · 모든 조합에서 63–100% 감소</p><div id="cRed" class="chart"></div></div>
+   <div class="card s6"><h3>1 mL 이후 다시 늘어난 양</h3><p class="cap">가장 높은 농도 값 − 1 mL 값 (%p) · 보라 = 단조 감소, 분홍 = V자</p><div id="cReb" class="chart"></div></div>
+   <div class="card s6 ins"><h3>왜 1 mL인가</h3><dl>
+    <dt>Cr · Al</dt><dd>1 mL에서 감소가 거의 끝나고, 더 넣어도 시편 간 SD 안에서 차이 없음.</dd>
+    <dt>Au · Cu(PI)</dt><dd>1 mL가 최소점. 그 이상은 다시 증가.</dd>
+    <dt>결론</dt><dd>네 금속 모두에서 효과가 나는 가장 적은 양 → 1 mL(약 1 vol%)를 최적 조건으로 정함. 첨가제가 많을수록 잔류물 위험도 커짐.</dd></dl></div>
    <div class="card s6 ins"><h3>왜 금속마다 다를까 <span class="pill h">가설</span></h3><dl>
     <dt>Cr · Al</dt><dd>치밀한 산화막에 계면활성제 머리가 단단히 붙어, 농도가 높아도 보호층이 유지된다고 봄.</dd>
-    <dt>Au</dt><dd>산화막이 없어 꼬리 쪽이 약하게 붙고, 농도가 높아지면 이온이 늘어 반발이 약해진다고 봄.</dd>
-    <dt>Cu</dt><dd>고농도에서 인산염이 자리를 차지한다는 가설(팀원 제안). XPS에서 인산염이 1곳 검출됨.</dd></dl>
-    <div class="note">제타전위·CMC 같은 직접 측정은 안 해서 논문에서도 "제안한 메커니즘"으로만 씀.</div></div>
-   <div class="card s6 ins"><h3>면접 포인트</h3><dl><dt>왜 1 mL인가요?</dt><dd class="q">"Cr·Al은 1 mL에서 감소가 대부분 끝나고 더 넣어도 차이가 오차 범위 안이었습니다. Au와 Cu는 1 mL가 최소점이었습니다. 네 금속 모두에서 효과가 나는 가장 적은 양이라 1 mL로 정했습니다. 첨가제가 많을수록 잔류물 위험도 커지기 때문입니다."</dd><dt>n = 3의 의미</dt><dd>같은 시편 사진 3장이 아니라, 따로 만든 시편 3장의 평균 ± SD. 아세톤만(0 mL)은 배치마다 차이가 커서 같은 조합 안에서 농도별로 비교.</dd></dl></div>
+    <dt>Au</dt><dd>산화막이 없어 약하게 붙고, 농도가 높아지면 이온이 늘어 반발이 약해진다고 봄.</dd>
+    <dt>Cu</dt><dd>고농도에서 인산염이 자리를 차지한다는 가설(팀원 제안). XPS에서 인산염이 1곳 검출. 제타전위 같은 직접 측정은 안 해서 논문에서도 "제안한 메커니즘"으로만 씀.</dd></dl></div>
+   <div class="card s12 ins"><h3>면접 포인트</h3><dl><dt>n = 3의 의미</dt><dd>같은 시편 사진 3장이 아니라, 따로 만든 시편 3장의 평균 ± SD. 아세톤만(0 mL)은 배치마다 차이가 커서 SD가 가장 크고, 그래서 같은 조합 안에서 농도별로 비교.</dd><dt>금속마다 왜 다르냐는 질문</dt><dd class="q">"데이터로 확인한 것은 Cr·Al은 단조 감소, Au·Cu는 V자라는 경향까지입니다. 산화막 유무에 따른 흡착 차이로 해석하고 있지만 직접 측정은 안 했기 때문에, 다음 단계로 AOT 단독 비교와 제타전위 측정을 계획했습니다."</dd></dl></div>
   </div>
  </section>
 
- <section data-view="verify" hidden>
-  <div class="head"><div><h1>검증 실험</h1><p class="sub">조건을 바꿔도 효과가 있는지, 정말 7X 때문인지, 전기적으로 의미가 있는지, 표면에 남는 건 없는지</p></div></div>
-  <div class="rules r3">
-   <div class="card"><span class="k">패드 밀도</span><b>0.637% → 0.007%</b><p>PI 위 Cr, 패드 면적 36% 배열에서 −98.9%. 9% 배열도 0.301% → 0.004%.</p></div>
-   <div class="card"><span class="k">선폭 20–200 μm</span><b>전 구간 0.05% 미만</b><p>아세톤만에선 선이 좁을수록 잔해가 많았음(200 μm 1.50% → 20 μm 3.48%). 7X 1 mL에선 모든 선폭에서 낮게 유지.</p></div>
-   <div class="card"><span class="k">용액 재사용</span><b>5번째 시편 0.14% vs 2.73%</b><p>같은 용액에 시편 5개를 차례로 처리. 아세톤만은 0.85% → 2.73%로 계속 증가, 7X 1 mL은 0–0.14% 유지.</p></div>
-   <div class="card"><span class="k">물 대조군</span><b>물만으로는 안 줄어듦</b><p>7X 1 mL에 든 만큼의 물(0.8 mL)만 넣으면 1.5 ± 0.9%, 같은 날 아세톤만 1.1 ± 0.6%. 감소는 물이 아니라 7X 성분 효과.</p></div>
-   <div class="card"><span class="k">인접 라인 I–V</span><b>단락 4/4 → 0/4 쌍</b><p>PI 위 40 μm 간격 3줄 패턴, 프로브 스테이션 직접 측정. 아세톤만은 Cr 672·896 Ω, Au 26 Ω·37 kΩ로 연결, 7X 1 mL은 모두 1 GΩ 이상. 같은 라인 저항은 비슷해 배선 전도도는 그대로.</p></div>
-   <div class="card"><span class="k">XPS</span><b>Na 8/8 지점 미검출</b><p>7X에 Na·인산염이 있어 표면에 남는지 확인. Na는 모두 검출한계(0.04–0.21 at.%) 미만, 인산염은 Cu 1 mL 패드 1곳만.</p></div>
-  </div>
+ <section data-view="pattern" hidden>
+  <div class="head"><div><h1>조건을 바꿔도 효과가 있나</h1><p class="sub">PI 위 Cr · 패드 밀도, 선폭, 같은 용액 재사용 (모두 아세톤만 vs 7X 1 mL)</p></div></div>
   <div class="grid">
-   <div class="card s6 ins"><h3>주장 범위를 정해서 말하기</h3><dl>
-    <dt>전기 측정</dt><dd>조건당 시편 1장 × 인접 쌍 2개라 수율이 아니라 예비 확인.</dd>
-    <dt>XPS</dt><dd>"검출한계 안에서 이온 잔류 미확인"까지만. 검출한계 미만 잔류는 배제 못 함.</dd>
-    <dt>성분</dt><dd>물 효과는 배제했지만 AOT·인산염·glycol ether 중 무엇이 핵심인지는 분리 못 해서 "7X 전체 효과"로 씀.</dd></dl></div>
-   <div class="card s6 ins"><h3>면접 포인트</h3><dl><dt>왜 XPS를 골랐나요?</dt><dd class="q">"7X에 Na⁺와 인산염이 있어서, 반도체에서는 이동 이온 문제가 될 수 있었습니다. 사수님은 C-V 측정을 제안하셨지만 전기 측정으로는 어떤 원소인지 알 수 없어서, 원소를 특정할 수 있는 XPS를 역제안했습니다. 결과가 나오기 전에 검출·미검출 시나리오를 미리 정해 두었습니다."</dd><dt>XPS 재분석</dt><dd>1차 해석이 과장됐다는 교수님 피드백 후 Python으로 직접 재피팅. 면적 &gt; 3σ이면서 54가지 피팅 조건 중 80% 이상에서 유지될 때만 "검출"로 판정.</dd></dl></div>
+   <div class="card s5"><h3>패드 밀도</h3><p class="cap">40 × 40 mm 안에 4 × 4 mm 패드 9개(9%) / 36개(36%)</p><div id="cPad" class="chart"></div></div>
+   <div class="card s7"><h3>선폭별 잔류 금속 면적률</h3><p class="cap">아세톤만은 선이 좁을수록 잔해가 많고, 7X 1 mL은 모든 선폭에서 0.05% 미만</p><div id="cLine" class="chart"></div></div>
+   <div class="card s7"><h3>같은 용액을 계속 쓸 때</h3><p class="cap">시편 5개를 같은 용액에서 차례로 처리 · 각 점 시편 1개</p><div id="cReuse" class="chart"></div></div>
+   <div class="card s5 ins"><h3>읽는 법</h3><dl>
+    <dt>패드 밀도</dt><dd>금속이 많을수록 떨어지는 잔해도 많지만(0.301 → 0.637%), 7X 1 mL에선 두 밀도 모두 0.01% 이하. 0.004%와 0.007%는 검출 수준 근처라 차이로 보지 않음.</dd>
+    <dt>재사용</dt><dd>아세톤만은 용액에 잔해가 쌓여 0.85 → 2.73%로 계속 증가, 7X 1 mL은 5번째도 0.14%.</dd>
+    <dt>한계</dt><dd>이 세 실험은 그래프에 시편 1개 값만 남아 있어 오차막대가 없음. 5개까지만 시험해 "용액 수명 연장"까지는 주장하지 않음.</dd></dl></div>
+  </div>
+ </section>
+
+ <section data-view="check" hidden>
+  <div class="head"><div><h1>원인과 소자 관점 검증</h1><p class="sub">정말 7X 때문인지, 전기적으로 의미가 있는지, 표면에 남는 건 없는지</p></div></div>
+  <div class="grid">
+   <div class="card s5"><h3>물 대조군</h3><p class="cap">7X 1 mL에 든 만큼의 물(0.8 mL)만 넣고, 같은 날 아세톤만과 비교 · 점 = 시편</p><div id="cWater" class="chart"></div></div>
+   <div class="card s7"><h3>인접 라인 사이 저항</h3><p class="cap">PI 위 40 μm 간격 3줄 패턴 · 1 MΩ 미만이면 연결(단락) · 세로축 로그</p><div id="cRes" class="chart"></div></div>
+   <div class="card s12"><h3>인접 라인 사진</h3><p class="cap">PI 위 3줄 패턴, 간격 40 μm · 아세톤만은 간격 위에 잔해가 걸쳐 있음</p>
+    <div class="tiles t4">
+     <figure><img src="img/t_cr0.jpg" alt="Cr 3줄 패턴, 아세톤만, 라인 위와 주변에 잔해" loading="lazy"><figcaption><i style="background:#f25f7a"></i>Cr · 아세톤만</figcaption></figure>
+     <figure><img src="img/t_cr1.jpg" alt="Cr 3줄 패턴, 7X 1 mL, 깨끗함" loading="lazy"><figcaption><i style="background:#6c5ce7"></i>Cr · 7X 1 mL</figcaption></figure>
+     <figure><img src="img/t_au0.jpg" alt="Au 3줄 패턴, 아세톤만, 라인 간격에 큰 잔해" loading="lazy"><figcaption><i style="background:#f25f7a"></i>Au · 아세톤만</figcaption></figure>
+     <figure><img src="img/t_au1.jpg" alt="Au 3줄 패턴, 7X 1 mL, 깨끗함" loading="lazy"><figcaption><i style="background:#6c5ce7"></i>Au · 7X 1 mL</figcaption></figure>
+    </div></div>
+   <div class="card s7"><h3>XPS: 7X 성분이 표면에 남는가</h3><p class="cap">Cr·Cu × 0/1 mL × 패드/노출 PI = 8개 지점 · n.d. = 검출한계 미만 (괄호 안 검출한계, at.%)</p>
+    <div class="scroll"><table><thead><tr><th>지점</th><th>Na 1s</th><th>P 2p (인산염)</th><th>S 2p (산화)</th></tr></thead><tbody>
+     <tr><td>Cu · 0 mL · 패드</td><td>n.d. (&lt;0.21)</td><td>n.d. (&lt;0.18)</td><td class="n">0.48</td></tr>
+     <tr><td>Cu · 0 mL · PI</td><td>n.d. (&lt;0.04)</td><td>n.d. (&lt;0.03)</td><td class="n">0.07</td></tr>
+     <tr class="pick"><td>Cu · 1 mL · 패드</td><td>n.d. (&lt;0.19)</td><td>약 3 at.%</td><td>n.d. (&lt;0.13)</td></tr>
+     <tr><td>Cu · 1 mL · PI</td><td>n.d. (&lt;0.05)</td><td>n.d. (&lt;0.03)</td><td>n.d. (&lt;0.03)</td></tr>
+     <tr><td>Cr · 0 mL · 패드</td><td>n.d. (&lt;0.13)</td><td>n.d. (&lt;0.12)</td><td class="n">0.24</td></tr>
+     <tr><td>Cr · 0 mL · PI</td><td>n.d. (&lt;0.07)</td><td>n.d. (&lt;0.05)</td><td class="n">0.11</td></tr>
+     <tr><td>Cr · 1 mL · 패드</td><td>n.d. (&lt;0.19)</td><td>n.d. (&lt;0.13)</td><td class="n">0.28</td></tr>
+     <tr><td>Cr · 1 mL · PI</td><td>n.d. (&lt;0.08)</td><td>n.d. (&lt;0.03)</td><td class="n">0.10</td></tr>
+    </tbody></table></div>
+    <div class="note"><b>정리</b> Na는 8곳 모두 미검출. 인산염은 Cu 1 mL 패드 1곳. 산화 S는 0 mL와 1 mL가 비슷하고 PR과 AOT 모두 설폰산기가 있어 출처 구분 불가.</div></div>
+   <div class="card s5 ins"><h3>면접 포인트</h3><dl><dt>왜 XPS를 골랐나요?</dt><dd class="q">"7X에 Na⁺와 인산염이 있어서, 반도체에서는 이동 이온 문제가 될 수 있었습니다. 전기 측정으로는 어떤 원소인지 알 수 없어서, 원소를 특정할 수 있는 XPS를 역제안했습니다. 결과가 나오기 전에 검출·미검출 시나리오를 미리 정해 두었습니다."</dd><dt>주장 범위</dt><dd>전기 측정은 조건당 시편 1장 × 2쌍이라 예비 확인. XPS는 "검출한계 안에서 이온 잔류 미확인"까지만. 물 효과는 배제했지만 7X 성분 중 무엇이 핵심인지는 분리 못 함.</dd></dl></div>
   </div>
  </section>
 
@@ -304,8 +320,8 @@ ul.dot{margin:6px 0 0;padding-left:18px}ul.dot li{margin:5px 0}
     <ol class="story">
      <li><span class="tag x">파손</span><span><b>Cu 패턴이 리프트오프 중 통째로 깨짐</b>데이터를 계속 뽑지 않고 계면활성제 실험을 멈춤. 원인을 상류 공정(PR 접착, 노광·현상 부족, Cu 접착력 + 초음파)으로 좁혀 PR·디벨로퍼 교체, 현상·Flood 노광 연장. 사수님께 PPT로 보고 후 재실험 → 패턴이 벗겨지지 않게 됨.</span></li>
      <li><span class="tag x">재현성</span><span><b>같은 조건인데 회차마다 경향이 뒤집힘</b>레시피에 없던 "초음파 후 대기 시간"이 원인. 약 2분이 지나야 용액 움직임이 멈추고 잔해가 가라앉아, 2분으로 고정. 이후 반복에서 Cr 단조 감소가 일정하게 나옴.</span></li>
-     <li><span class="tag">분석</span><span><b>분석자마다 면적률이 달라짐</b>처음엔 Fiji 반자동 매크로를 직접 만들어 장당 처리 시간을 1/3로 줄임(110장 중 85장, 약 18시간 절감). 하지만 threshold를 사람이 잡는 한계가 있어, 최종 수치는 팀원의 OpenCV 자동 분석으로 전부 다시 계산해 통일.</span></li>
-     <li><span class="tag">해석</span><span><b>XPS 1차 해석이 과장됨</b>판정 기준 없이 피팅 결과를 그대로 해석했던 것을 Python으로 다시 분석. 황(S)의 출처는 PR과 AOT 둘 다 가능해 "구분 불가"로 주장 수준을 낮춤.</span></li>
+     <li><span class="tag">분석</span><span><b>분석자마다 면적률이 달라짐</b>처음엔 Fiji 반자동 매크로를 직접 만들어 장당 처리 시간을 1/3로 줄임(110장 중 85장, 약 18시간 절감). threshold를 사람이 잡는 한계가 있어, 최종 수치는 팀원의 OpenCV 자동 분석으로 전부 다시 계산해 통일.</span></li>
+     <li><span class="tag">해석</span><span><b>XPS 1차 해석이 과장됨</b>판정 기준 없이 피팅 결과를 그대로 해석했던 것을 Python으로 다시 분석(3σ + 54가지 재피팅 중 80% 이상 유지 시 검출). 황(S)의 출처는 "구분 불가"로 주장 수준을 낮춤.</span></li>
      <li><span class="tag g">대조군</span><span><b>"그냥 물 때문 아닌가?"</b>교수님 피드백. 7X의 80–90%가 물이라 같은 양의 물만 넣은 대조군을 추가 → 줄지 않음.</span></li>
      <li><span class="tag g">전기</span><span><b>"전기적으로도 의미 있나?"</b>교수님의 최우선 지적. 인접 라인 패턴을 직접 만들어 프로브 스테이션으로 I–V 측정 → 단락 4/4 → 0/4.</span></li>
     </ol></div>
@@ -317,22 +333,28 @@ ul.dot{margin:6px 0 0;padding-left:18px}ul.dot li{margin:5px 0}
   <div class="head"><div><h1>결론 · 내 역할</h1><p class="sub">공정 중 파티클 재부착을 데이터로 원인을 좁히고 조건을 잡은 경험</p></div>
    <div class="chips"><span class="chip">졸업작품 <b>96팀 중 본선 4위</b></span><span class="chip">논문 <b>공동 1저자</b></span></div></div>
   <div class="grid">
-   <div class="card s4 ins"><h3>결과</h3><dl><dt>효과</dt><dd>아세톤에 7X 1 mL(약 1 vol%)만 넣어 PI 위 Cr 잔류 금속 3.6% → 0.27%(약 93%).</dd><dt>발견</dt><dd>금속별 농도 반응이 다름(Cr·Al 단조 감소, Au·Cu V자) → 재료별로 첨가량을 골라야 함.</dd><dt>유지</dt><dd>고밀도 패드, 선폭 20–200 μm, 용액 재사용 5회에서도 효과 유지.</dd></dl></div>
+   <div class="s12 kpis row">
+    <div class="card kpi"><div class="l">잔류 금속 (PI 위 Cr)</div><div class="v">−93%</div><div class="d">3.6 → 0.27%, 7X 1 mL</div></div>
+    <div class="card kpi"><div class="l">농도 반응</div><div class="v">2가지</div><div class="d">Cr·Al 단조 감소 · Au·Cu V자</div></div>
+    <div class="card kpi"><div class="l">인접 라인 단락</div><div class="v">4/4 → 0/4</div><div class="d w">Cr·Au 예비 측정</div></div>
+    <div class="card kpi"><div class="l">XPS Na</div><div class="v">0/8 지점</div><div class="d">검출한계 미만</div></div>
+   </div>
+   <div class="card s4 ins"><h3>결과</h3><dl><dt>효과</dt><dd>아세톤에 7X 1 mL(약 1 vol%)만 넣어 장비·공정 순서 변경 없이 잔류 금속 감소.</dd><dt>발견</dt><dd>금속별 농도 반응이 다름 → 재료별로 첨가량을 골라야 함.</dd><dt>유지</dt><dd>고밀도 패드, 선폭 20–200 μm, 용액 재사용 5회에서도 효과 유지.</dd></dl></div>
    <div class="card s4 ins"><h3>내가 한 일</h3><dl><dt>공통</dt><dd>2인 팀으로 기판 준비, 포토리소그래피, E-beam 증착, 리프트오프, 현미경 촬영, 데이터 분석, 논문·발표 작성 전 과정.</dd><dt>주도</dt><dd>XPS 역제안과 Python 재분석, 프로브 스테이션 I–V 측정, AutoCAD 포토마스크 설계, Cu 패턴 파손 원인 분석, Fiji 분석 매크로, 투고 준비.</dd><dt>팀원</dt><dd>최종 OpenCV 분석 스크립트와 Cu 인산염 가설은 김민우.</dd></dl></div>
    <div class="card s4 ins"><h3>한계와 다음 단계</h3><dl><dt>한계</dt><dd>메커니즘은 가설, 7X 성분 분리 안 됨, 전기 측정은 예비, 20 μm 미만 미검증. 7X에 Na가 있어 CMOS 전공정에는 부적합(대상은 유연 기판·MEMS 전극).</dd><dt>다음</dt><dd>AOT 단독 vs 7X 비교, 제타전위 측정, 다수 소자 단락 수율, Na 없는 비이온계 계면활성제 검토.</dd></dl></div>
    <div class="card s12 ins"><h3>한 줄 정리</h3><dl><dt>면접에서</dt><dd class="q">"리프트오프 중 금속 조각이 다시 붙는 문제를, 장비를 바꾸지 않고 용액에 첨가제 1 vol%만 넣어 93% 줄였습니다. 결과가 이상할 때는 실험을 멈추고 원인을 좁혔고, 물 대조군·전기 측정·XPS로 효과와 부작용을 따로 확인했습니다. 이 '파티클 원인을 데이터로 좁히고 조건을 잡는 방법'이 세정·결함 관리 업무에 그대로 쓸 수 있는 부분이라고 생각합니다."</dd><dt>양산 메모리와의 연결</dt><dd>양산 메모리 배선은 주로 증착 후 식각을 쓰고 리프트오프는 R&amp;D·MEMS·유연 소자에서 주로 씀. 그래서 이 공정 자체보다 파티클 재부착을 정량화하고 원인을 좁힌 방법을 가져갈 수 있다고 설명.</dd></dl></div>
   </div>
  </section>
 
- <p class="foot">한양대 융합전자공학부 졸업작품(팀 no leakage: 김민우·정재승, 지도 정예환 교수, 연구실 지도 김수현) · 수치는 투고 준비 중인 원고(2026-11) 본문 기준이며, 세부 그래프와 표는 논문 게재 후 공개 · 그림: 원고 Figure(팀 제작)</p>
+ <p class="foot">한양대 융합전자공학부 졸업작품(팀 no leakage: 김민우·정재승, 지도 정예환 교수, 연구실 지도 김수현) · 논문 투고 준비 중 원고(2026-11) 기준 · 값은 원고 본문·표를 우선 사용하고, 본문에 숫자가 없는 일부 점은 원고 Figure 그래프에서 읽은 값(마우스를 올리면 표시) · 사진·그림: 원고 Figure(팀 제작)</p>
 </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 <script>
 {
-const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',warn:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',src:'<path d="M7 3h10M9 3v5l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
-const VIEWS=[['overview','프로젝트 개요','home',0],['problem','재부착 문제','warn',1],['gap','기존 방법과 공백','book',1],['method','공정과 실험 설계','src',1],['result','핵심 결과','bolt',2],['verify','검증 실험','pulse',2],['trouble','막혔던 점과 해결','bulb',2],['conclusion','결론 · 내 역할','flag',3]];
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',warn:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',src:'<path d="M7 3h10M9 3v5l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3"/>',line:'<path d="M4 20L20 4M4 4v16h16"/>',grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
+const VIEWS=[['overview','프로젝트 개요','home',0],['problem','재부착 문제','warn',1],['gap','기존 방법과 공백','book',1],['method','공정과 실험 설계','src',1],['result','금속·기판별 농도 반응','line',2],['pattern','패드·선폭·재사용','grid',2],['check','물 대조군·전기·XPS','pulse',2],['trouble','막혔던 점과 해결','bulb',2],['conclusion','결론 · 내 역할','flag',3]];
 const GN={1:'<i>STEP 1</i>문제 정의',2:'<i>STEP 2</i>결과와 검증',3:'<i>정리</i>'},GT={1:'STEP 1 · 문제 정의',2:'STEP 2 · 결과와 검증'};
 const NO={};{let g0=0,n=0;document.getElementById('menu').innerHTML=VIEWS.map(([id,t,ic,g])=>{let h='';if(g!==g0){g0=g;n=0;if(g)h=`<div class="mgrp">${GN[g]}</div>`;}if(g===1||g===2)NO[id]=`${g}-${++n}`;return h+`<a href="#${id}" data-go="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg><span>${t}</span>${NO[id]?`<span class="no">${NO[id]}</span>`:''}</a>`;}).join('');}
 VIEWS.forEach(([id,t,ic,g],i)=>{const sec=document.querySelector(`[data-view="${id}"]`);if(!sec)return;
@@ -340,12 +362,77 @@ VIEWS.forEach(([id,t,ic,g],i)=>{const sec=document.querySelector(`[data-view="${
  const pv=VIEWS[i-1],nx=VIEWS[i+1],lab=v=>(NO[v[0]]?NO[v[0]]+' ':'')+v[1];
  sec.insertAdjacentHTML('beforeend',`<nav class="pn" aria-label="이전 다음">${pv?`<a href="#${pv[0]}"><small>← 이전</small>${lab(pv)}</a>`:''}${nx?`<a class="nx" href="#${nx[0]}"><small>${id==='overview'?'STEP 1부터 보기':'다음 →'}</small>${lab(nx)}</a>`:''}</nav>`);});
 
+// 데이터: [7X mL, 평균 %, SD %, 출처] 출처 t = 원고 본문·표, f = 원고 Figure 2b 그래프에서 읽은 값
+const D={
+ Cr:{PI:[[0,3.6,1.2,'t'],[1,0.27,0.24,'t'],[3,0.34,0.15,'f'],[5,0.22,0.22,'f'],[7,0.015,0,'t']],
+     Si:[[0,0.62,0.55,'t'],[1,0,0.06,'f'],[3,0,0,'f'],[5,0,0.05,'f'],[7,0,0,'f']]},
+ Al:{PI:[[0,0.68,0.74,'t'],[1,0.25,0.29,'t'],[3,0.22,0.24,'f'],[5,0.28,0.19,'f'],[7,0.24,0.14,'f']],
+     Si:[[0,0.48,0.40,'t'],[1,0.05,0,'t'],[3,0.03,0,'f'],[5,0.01,0,'f'],[7,0.01,0,'f']]},
+ Au:{PI:[[0,0.43,0.23,'t'],[1,0.035,0.009,'t'],[3,0.09,0,'f'],[5,0.78,0.15,'t']],
+     Si:[[0,0.74,0.22,'t'],[1,0.24,0.03,'t'],[3,0.84,0.07,'t'],[5,0.88,0.49,'t']]},
+ Cu:{PI:[[0,1.8,1.5,'t'],[1,0.13,0.14,'t'],[3,0.29,0.30,'f'],[5,0.69,0.55,'t'],[7,0.79,0.78,'t']],
+     Si:[[0,0.64,0.18,'f'],[1,0.12,0.09,'f'],[3,0.02,0,'t'],[5,0.02,0,'t'],[7,0.14,0.02,'t']]}};
+const MET=['Cr','Al','Au','Cu'],TREND={Cr:'단조 감소',Al:'단조 감소',Au:'V자',Cu:'V자'};
+const COL={PI:'#6c5ce7',Si:'#f5a524',ac:'#f25f7a',x:'#6c5ce7'};
+const SRC={t:'원고 본문·표 값',f:'원고 Figure 그래프에서 읽은 값'};
+const F={family:'Inter, Noto Sans KR, sans-serif',size:12.5,color:'#7a7896'};
+const HL={bgcolor:'#fff',bordercolor:'#e4e0fb',font:{color:'#1c1a33',size:13,family:'Inter, Noto Sans KR, sans-serif'}};
+const AX=(o={})=>({gridcolor:'#efedf8',zeroline:false,showline:false,ticks:'',fixedrange:true,tickfont:{color:'#7a7896'},...o,title:o.title?{text:o.title,font:{color:'#7a7896',size:12.5}}:undefined});
+const BASE=(o={})=>({paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:F,hoverlabel:HL,showlegend:false,barcornerradius:6,...o});
+const fmt=v=>v===0?'≈ 0':(v<0.1?v.toFixed(3).replace(/0$/,''):v.toFixed(2));
 const cfg={responsive:true,displaylogo:false,displayModeBar:false};
+const concTraces=(small)=>{const tr=[];MET.forEach((m,i)=>{const ax=i?String(i+1):'';['Si','PI'].forEach(s=>{const d=D[m][s];
+  tr.push({type:'scatter',mode:'lines+markers',xaxis:'x'+ax,yaxis:'y'+ax,name:s==='PI'?'PI':'Si 웨이퍼',legendgroup:s,showlegend:i===0,x:d.map(p=>p[0]),y:d.map(p=>p[1]),
+   error_y:{type:'data',array:d.map(p=>p[2]),visible:true,color:COL[s],thickness:1.3,width:small?3:5},
+   line:{color:COL[s],width:small?2.2:2.8,shape:'linear'},marker:{color:s==='PI'?COL[s]:'#fff',size:small?7:9,line:{color:COL[s],width:2},symbol:s==='PI'?'circle':'square'},
+   customdata:d.map(p=>[fmt(p[1]),p[2]?'± '+fmt(p[2]):'',SRC[p[3]]]),
+   hovertemplate:`<b>${m} / ${s==='PI'?'PI':'Si'}</b> · 7X %{x} mL<br>%{customdata[0]}% %{customdata[1]}<br><span style="font-size:11px">%{customdata[2]}</span><extra></extra>`});});});return tr;};
+const concLayout=(small)=>{const L=BASE({grid:{rows:2,columns:2,pattern:'independent',xgap:small?.12:.09,ygap:small?.2:.17},margin:{l:48,r:10,t:small?34:30,b:44},showlegend:true,legend:{orientation:'h',x:1,xanchor:'right',y:1.09,font:{size:12.5,color:'#1c1a33'}},annotations:[]});
+ MET.forEach((m,i)=>{const ax=i?String(i+1):'';L['xaxis'+ax]=AX({tickvals:[0,1,3,5,7],range:[-.4,7.4],title:i>1?'7X (mL)':''});L['yaxis'+ax]=AX({range:[-.15,5],dtick:1,title:i%2?'':'잔류 면적률 (%)'});
+  L.annotations.push({xref:'x'+ax+' domain',yref:'y'+ax+' domain',x:.97,y:.97,xanchor:'right',yanchor:'top',showarrow:false,align:'right',text:`<b>${m}</b>  <span style="color:${TREND[m]==='V자'?'#c2255c':'#4f3fd0'}">${TREND[m]}</span>`,font:{size:small?13.5:15,color:'#1c1a33'}});});
+ return L;};
+const norm=()=>{const tr=[];MET.forEach(m=>['PI','Si'].forEach(s=>{const d=D[m][s],b=d[0][1],v=TREND[m]==='V자';
+  tr.push({type:'scatter',mode:'lines+markers',x:d.map(p=>p[0]),y:d.map(p=>p[1]/b*100),line:{color:v?COL.ac:COL.x,width:2.4,dash:s==='Si'?'dot':'solid'},marker:{size:7,color:v?COL.ac:COL.x,symbol:s==='PI'?'circle':'square'},
+   text:d.map(p=>fmt(p[1])),hovertemplate:`<b>${m} / ${s}</b> · %{x} mL<br>0 mL 대비 %{y:.0f}% (%{text}%)<extra></extra>`});
+  const l=d[d.length-1];tr.push({type:'scatter',mode:'text',x:[l[0]+.15],y:[l[1]/b*100],text:[`${m}/${s}`],textposition:'middle right',textfont:{size:11.5,color:v?'#c2255c':'#4f3fd0'},hoverinfo:'skip'});}));return tr;};
 const CH={
- cCr:()=>[[{type:'bar',x:['아세톤만 (0 mL)','7X 1 mL'],y:[3.6,0.27],error_y:{type:'data',array:[1.2,0.24],color:'#4a4766',thickness:1.4,width:8},marker:{color:['#f25f7a','#6c5ce7']},width:.5,text:['3.6 ± 1.2%','0.27 ± 0.24%'],textposition:'none',hovertemplate:'%{x}<br>%{text}<extra></extra>'}],
-  {paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter, Noto Sans KR, sans-serif',size:12.5,color:'#7a7896'},margin:{l:54,r:14,t:24,b:40},showlegend:false,barcornerradius:8,
-   xaxis:{fixedrange:true,showline:false,ticks:'',tickfont:{size:13,color:'#1c1a33'}},yaxis:{title:{text:'잔류 금속 면적률 (%)'},range:[0,5.6],gridcolor:'#efedf8',zeroline:false,fixedrange:true},
-   annotations:[{x:0,y:5.1,text:'3.6 ± 1.2%',showarrow:false,font:{size:13,color:'#1c1a33'}},{x:1,y:0.85,text:'0.27 ± 0.24%',showarrow:false,font:{size:13,color:'#1c1a33'}},{x:1,y:2.1,text:'<b>−93%</b>',showarrow:false,font:{size:22,color:'#4f3fd0'}}],hoverlabel:{bgcolor:'#fff',bordercolor:'#e4e0fb',font:{color:'#1c1a33'}}}]};
+ cOv:()=>[concTraces(true),concLayout(true)],
+ cConc:()=>[concTraces(false),concLayout(false)],
+ cReb:()=>{const rows=[];MET.forEach(m=>['PI','Si'].forEach(s=>{const d=D[m][s],l=d[d.length-1];rows.push([`${m} / ${s}`,l[1]-d[1][1],TREND[m]==='V자',d[1][1],l[1],l[0]]);}));rows.sort((a,b)=>a[1]-b[1]);
+  return [[{type:'bar',orientation:'h',y:rows.map(r=>r[0]),x:rows.map(r=>r[1]),marker:{color:rows.map(r=>r[2]?COL.ac:COL.x)},text:rows.map(r=>(r[1]>0?'+':'')+r[1].toFixed(2)),textposition:rows.map(r=>r[1]<-0.1?'inside':'outside'),insidetextanchor:'middle',cliponaxis:false,textfont:{color:rows.map(r=>r[1]<-0.1?'#fff':'#1c1a33'),size:12.5},
+   customdata:rows.map(r=>[fmt(r[3]),fmt(r[4]),r[5]]),hovertemplate:'<b>%{y}</b><br>1 mL %{customdata[0]}% → %{customdata[2]} mL %{customdata[1]}%<extra></extra>'}],
+   BASE({margin:{l:70,r:44,t:10,b:44},xaxis:AX({range:[-.35,.95],title:'1 mL 이후 변화 (%p)',zeroline:true,zerolinecolor:'#c4c2d6'}),yaxis:AX({gridcolor:'rgba(0,0,0,0)',tickfont:{color:'#1c1a33',size:12.5}})})];},
+ cRed:()=>{const rows=[];MET.forEach(m=>['PI','Si'].forEach(s=>{const d=D[m][s];rows.push([`${m} / ${s}`,(1-d[1][1]/d[0][1])*100,TREND[m]==='V자',d[0][1],d[1][1]]);}));rows.sort((a,b)=>a[1]-b[1]);
+  return [[{type:'bar',orientation:'h',y:rows.map(r=>r[0]),x:rows.map(r=>r[1]),marker:{color:rows.map(r=>r[2]?COL.ac:COL.x)},text:rows.map(r=>r[1].toFixed(0)+'%'),textposition:'outside',cliponaxis:false,textfont:{color:'#1c1a33',size:12.5},
+   customdata:rows.map(r=>[fmt(r[3]),fmt(r[4])]),hovertemplate:'<b>%{y}</b><br>%{customdata[0]}% → %{customdata[1]}%<extra></extra>'}],
+   BASE({margin:{l:70,r:40,t:10,b:44},xaxis:AX({range:[0,112],title:'1 mL에서 감소율 (%)'}),yaxis:AX({gridcolor:'rgba(0,0,0,0)',tickfont:{color:'#1c1a33',size:12.5}})})];},
+ cBase:()=>{const tr=['Si','PI'].map(s=>({type:'bar',name:s==='PI'?'PI':'Si 웨이퍼',x:MET,y:MET.map(m=>D[m][s][0][1]),error_y:{type:'data',array:MET.map(m=>D[m][s][0][2]),color:'#4a4766',thickness:1.2,width:4},marker:{color:COL[s]},
+   customdata:MET.map(m=>[fmt(D[m][s][0][1]),fmt(D[m][s][0][2]),SRC[D[m][s][0][3]]]),hovertemplate:`<b>%{x} / ${s}</b> · 아세톤만<br>%{customdata[0]} ± %{customdata[1]}%<br><span style="font-size:11px">%{customdata[2]}</span><extra></extra>`}));
+  return [tr,BASE({barmode:'group',bargap:.35,margin:{l:52,r:10,t:30,b:36},showlegend:true,legend:{orientation:'h',x:1,xanchor:'right',y:1.12,font:{color:'#1c1a33'}},xaxis:AX({tickfont:{color:'#1c1a33',size:13.5}}),yaxis:AX({title:'잔류 면적률 (%)',range:[0,5]})})];},
+ cPad:()=>{const x=['저밀도 9%','고밀도 36%'];return [[
+   {type:'bar',name:'아세톤만',x,y:[0.301,0.637],marker:{color:COL.ac},text:['0.301%','0.637%'],textposition:'outside',cliponaxis:false,hovertemplate:'%{x} · 아세톤만<br>%{text}<extra></extra>'},
+   {type:'bar',name:'7X 1 mL',x,y:[0.004,0.007],marker:{color:COL.x},text:['0.004%','0.007%'],textposition:'outside',cliponaxis:false,hovertemplate:'%{x} · 7X 1 mL<br>%{text}<extra></extra>'}],
+   BASE({barmode:'group',bargap:.35,margin:{l:52,r:10,t:30,b:36},showlegend:true,legend:{orientation:'h',x:1,xanchor:'right',y:1.12,font:{color:'#1c1a33'}},xaxis:AX({tickfont:{color:'#1c1a33',size:13}}),yaxis:AX({title:'잔류 면적률 (%)',range:[0,.75]}),uniformtext:{minsize:11}})];},
+ cLine:()=>{const x=['20','30','40','50','100','200'].map(v=>v+' μm');return [[
+   {type:'bar',name:'아세톤만',x,y:[3.481,3.253,2.895,2.625,1.733,1.501],marker:{color:COL.ac},hovertemplate:'선폭 %{x} · 아세톤만<br>%{y:.3f}%<extra></extra>'},
+   {type:'bar',name:'7X 1 mL',x,y:[0.015,0.004,0.005,0.032,0.018,0.009],marker:{color:COL.x},text:['0.015','0.004','0.005','0.032','0.018','0.009'],textposition:'outside',cliponaxis:false,textfont:{size:11,color:'#4f3fd0'},hovertemplate:'선폭 %{x} · 7X 1 mL<br>%{y:.3f}%<extra></extra>'}],
+   BASE({barmode:'group',bargap:.3,margin:{l:52,r:10,t:30,b:40},showlegend:true,legend:{orientation:'h',x:1,xanchor:'right',y:1.12,font:{color:'#1c1a33'}},xaxis:AX({title:'선폭'}),yaxis:AX({title:'잔류 면적률 (%)',range:[0,4]})})];},
+ cReuse:()=>{const x=[1,2,3,4,5],ac=[0.85,1.58,1.74,2.26,2.73],sx=[0,0.04,0.04,0.13,0.14],src=['t','f','f','f','t'];return [[
+   {type:'scatter',mode:'lines+markers',name:'아세톤만',x,y:ac,line:{color:COL.ac,width:3},marker:{size:9,color:COL.ac},customdata:src.map(s=>SRC[s]),hovertemplate:'시편 #%{x} · 아세톤만<br>%{y:.2f}%<br><span style="font-size:11px">%{customdata}</span><extra></extra>'},
+   {type:'scatter',mode:'lines+markers',name:'7X 1 mL',x,y:sx,line:{color:COL.x,width:3},marker:{size:9,color:COL.x},customdata:src.map(s=>SRC[s]),hovertemplate:'시편 #%{x} · 7X 1 mL<br>%{y:.2f}%<br><span style="font-size:11px">%{customdata}</span><extra></extra>'}],
+   BASE({margin:{l:52,r:14,t:30,b:44},showlegend:true,legend:{orientation:'h',x:0,y:1.12,font:{color:'#1c1a33'}},xaxis:AX({tickvals:x,ticktext:x.map(v=>'#'+v),title:'같은 용액에서 처리한 순서'}),yaxis:AX({title:'잔류 면적률 (%)',range:[-.1,3]})})];},
+ cWater:()=>{const g=[['아세톤만<br>(같은 날)',[0.802,1.806,0.790],1.13,0.58,COL.ac],['아세톤 +<br>물 0.8 mL',[1.841,2.121,0.478],1.48,0.88,'#f5a524']];return [[
+   {type:'bar',x:g.map(v=>v[0]),y:g.map(v=>v[2]),error_y:{type:'data',array:g.map(v=>v[3]),color:'#4a4766',thickness:1.2,width:6},marker:{color:g.map(v=>v[4]),opacity:.35},width:.5,hovertemplate:'%{x}<br>평균 %{y:.2f}%<extra></extra>'},
+   ...g.map(v=>({type:'scatter',mode:'markers',x:[v[0],v[0],v[0]],y:v[1],marker:{size:10,color:v[4],line:{color:'#fff',width:1.5}},hovertemplate:'시편 %{y:.3f}%<extra></extra>'}))],
+   BASE({margin:{l:52,r:10,t:16,b:52},xaxis:AX({tickfont:{color:'#1c1a33',size:12.5}}),yaxis:AX({title:'잔류 면적률 (%)',range:[0,2.6]})})];},
+ cRes:()=>{const P=[['Cr','아세톤만',672,'쌍 1: 672 Ω'],['Cr','아세톤만',896,'쌍 2: 896 Ω'],['Cr','7X 1 mL',2e9,'쌍 1: > 1 GΩ'],['Cr','7X 1 mL',2e9,'쌍 2: > 1 GΩ'],['Au','아세톤만',26,'쌍 1: 26 Ω'],['Au','아세톤만',37000,'쌍 2: 37 kΩ (0.9 V 이상 비선형)'],['Au','7X 1 mL',2e9,'쌍 1: > 1 GΩ'],['Au','7X 1 mL',2e9,'쌍 2: > 1 GΩ']];
+  const cat=['Cr<br>아세톤만','Cr<br>7X 1 mL','Au<br>아세톤만','Au<br>7X 1 mL'],xs=P.map((p,i)=>cat.indexOf(`${p[0]}<br>${p[1]}`)+(i%2?.14:-.14));
+  return [[{type:'scatter',mode:'markers',x:xs,y:P.map(p=>p[2]),marker:{size:13,color:P.map(p=>p[1]==='아세톤만'?COL.ac:COL.x),symbol:P.map((p,i)=>i%2?'diamond':'circle'),line:{color:'#fff',width:1.5}},text:P.map(p=>`<b>${p[0]} · ${p[1]}</b><br>${p[3]}`),hovertemplate:'%{text}<extra></extra>'}],
+   BASE({margin:{l:62,r:14,t:16,b:56},xaxis:AX({tickfont:{color:'#1c1a33',size:12.5},tickvals:[0,1,2,3],ticktext:cat,range:[-.5,3.5]}),
+    yaxis:AX({type:'log',title:'인접 라인 사이 저항 (Ω)',range:[0.7,10],tickvals:[10,1e3,1e6,1e9],ticktext:['10 Ω','1 kΩ','1 MΩ','1 GΩ']}),
+    shapes:[{type:'rect',xref:'paper',x0:0,x1:1,y0:1e9,y1:1e10,fillcolor:'rgba(108,92,231,.07)',line:{width:0},layer:'below'},{type:'line',xref:'paper',x0:0,x1:1,y0:1e6,y1:1e6,line:{color:'#c4c2d6',width:1.2,dash:'dash'}}],
+    annotations:[{xref:'paper',x:.01,y:9.65,xanchor:'left',text:'측정 한계 위 (> 1 GΩ, 절연)',showarrow:false,font:{size:11.5,color:'#4f3fd0'}},{xref:'paper',x:.01,y:5.75,xanchor:'left',text:'1 MΩ 미만 = 연결(단락)',showarrow:false,font:{size:11.5,color:'#7a7896'}}]})];}
+};
 const render=id=>{const el=document.getElementById(id);if(!el||!window.Plotly||!CH[id])return;const [d,l]=CH[id]();Plotly.react(el,d,l,cfg);};
 const show=()=>{let v=(location.hash||'#overview').slice(1);if(!VIEWS.some(x=>x[0]===v))v='overview';
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
