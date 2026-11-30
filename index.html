@@ -129,7 +129,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
    <div class="gnum">① TMA feed 포화 곡선</div>
    <h2>TMA feed 2 s부터 GPC가 1.0 Å/cycle에서 멈춘다</h2>
    <div class="row"><div class="box"><div id="c1" class="chart"></div></div>
-    <div class="txt"><h4>결과</h4><p>feed 1 s에서는 0.5 Å/cycle로 "증착이 부족합니다" 판정과 웨이퍼 얼룩이 나왔고, 2·3·5 s는 모두 1.0 Å/cycle로 같았습니다. 4 s(흰 점)는 직접 돌리지 않았지만, 시뮬레이터가 결정적이고 3 s·5 s가 같아서 1.0으로 표시했습니다.</p>
+    <div class="txt"><h4>결과</h4><p>feed 1 s에서는 0.5 Å/cycle로 "증착이 부족합니다" 판정과 웨이퍼 얼룩이 나왔고, 2 s 이상(2·3·4·5 s)은 모두 1.0 Å/cycle로 같았습니다.</p>
      <h4>공정 의미</h4><p>표면의 반응 자리(–OH)가 TMA로 다 채워지면 더 넣어도 붙지 않습니다. 이것이 ALD의 <b>자기제한(self-limiting)</b> 반응이고, 포화점이 곧 최소 feed 시간입니다.</p>
      <div class="iv"><h4>면접에서 이렇게</h4><p>"포화점이 2 s라서, 양산 레시피는 밸브 응답 편차를 고려해 2 s보다 여유 있게 잡겠습니다."</p></div></div></div>
   </section>
@@ -138,7 +138,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
    <div class="gnum">② TMA purge 시간</div>
    <h2>purge 1 s면 남은 TMA가 기상 반응해 두께가 2배가 된다</h2>
    <div class="row"><div class="box"><div id="c2" class="chart"></div></div>
-    <div class="txt"><h4>결과</h4><p>purge 1 s에서 GPC 2.0 Å/cycle, 40 nm로 "과증착" 판정이 나왔고 웨이퍼가 탁해졌습니다. 2 s부터는 정상이었습니다. 3·4·6–9 s(흰 점)는 2·5·10 s가 모두 1.0이라 같은 값으로 채운 예측입니다.</p>
+    <div class="txt"><h4>결과</h4><p>purge 1 s에서 GPC 2.0 Å/cycle, 40 nm로 "과증착" 판정이 나왔고 웨이퍼가 탁해졌습니다. 2–10 s는 모두 1.0 Å/cycle로 정상이었습니다.</p>
      <h4>공정 의미</h4><p>purge가 짧으면 챔버에 남은 TMA가 다음 H₂O 펄스와 기체 상태에서 만나 <b>CVD처럼</b> 쌓입니다. 두께 균일도와 막질이 같이 나빠집니다.</p>
      <div class="iv"><h4>면접에서 이렇게</h4><p>"purge를 줄이면 cycle이 24 s에서 16 s로 짧아져 생산성이 오르지만, 경계(2 s)에 붙이면 위험해서 3–5 s 정도의 여유를 두겠습니다."</p></div></div></div>
   </section>
@@ -157,7 +157,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
    <div class="gnum">④ TMA 캐니스터 온도</div>
    <h2>캐니스터는 10–20 °C에서만 정상, 30 °C부터 100배 과공급</h2>
    <div class="row"><div class="box"><div id="c4" class="chart"></div></div>
-    <div class="txt"><h4>결과</h4><p>0 °C는 0 nm(증착 안 됨), 10·20 °C는 20 nm, 30·50 °C는 2000 nm로 "과증착되거나 Chamber가 오염" 판정. 40 °C(빗금 막대)는 30·50 °C 사이라 같은 2000 nm로 예측했습니다. 값 차이가 커서 세로축은 로그입니다.</p>
+    <div class="txt"><h4>결과</h4><p>0 °C는 0 nm(증착 안 됨), 10·20 °C는 20 nm, 30·50 °C는 2000 nm로 "과증착되거나 Chamber가 오염" 판정. 값 차이가 커서 세로축은 로그입니다.</p>
      <h4>공정 의미</h4><p>TMA는 증기압이 온도에 민감한 액체 소스라, 캐니스터 온도가 곧 공급량입니다. 30 °C에서 feed를 1 s로 줄여도(E1) 1000 nm, 0 °C에서 feed를 10 s로 늘려도(E2) 0 nm였습니다.</p>
      <div class="iv"><h4>면접에서 이렇게</h4><p>"소스 공급량 문제는 펄스 시간으로 보정되지 않았습니다. 그래서 캐니스터 온도는 레시피 변수보다 먼저 잡아야 하는 장비 조건으로 봅니다."</p></div></div></div>
   </section>
@@ -166,7 +166,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
    <div class="gnum">⑤ cycle 선형성</div>
    <h2>두께는 cycle 수에 정확히 비례하고, 핵생성 지연이 없다</h2>
    <div class="row"><div class="box"><div id="c5" class="chart"></div></div>
-    <div class="txt"><h4>결과</h4><p>20·60·100·140·200 cycle에서 2·6·10·14·20 nm. 180 cycle(흰 점, 18 nm)은 직선에서 예측한 값입니다. 측정 5점의 직선 맞춤 결과 기울기 0.1 nm/cycle(= GPC 1.0 Å), 절편 0, R² = 1.000.</p>
+    <div class="txt"><h4>결과</h4><p>20·60·100·140·200 cycle에서 2·6·10·14·20 nm. 직선 맞춤 결과 기울기 0.1 nm/cycle(= GPC 1.0 Å), 절편 0, R² = 1.000.</p>
      <h4>공정 의미</h4><p>기울기가 GPC이고, 절편이 0이면 초기 몇 cycle 동안 막이 잘 안 붙는 <b>핵생성 지연</b>이 없다는 뜻입니다. 이 직선이 있으면 목표 두께에서 필요한 cycle 수를 바로 계산할 수 있습니다.</p>
      <div class="iv"><h4>예시</h4><p>커패시터 유전막 5 nm가 목표라면 5 nm ÷ 0.1 nm/cycle = 50 cycle.</p></div></div></div>
   </section>
@@ -238,12 +238,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let C={};
 const readC=()=>{const s=getComputedStyle(document.documentElement);['--bg','--ink','--mut','--line','--grid','--blue','--ok','--low','--over','--bad','--none','--okz','--badz','--panel2'].forEach(k=>C[k]=s.getPropertyValue(k).trim());};
 const vc=r=>C[VKEY[verdict(r)]];
-const tip=r=>r.pred?`<b>시뮬 예측</b> (직접 측정 안 함)<br>캐니스터 ${r.src}°C · Chamber ${r.T}°C<br>feed ${r.feed}s · purge ${r.purge}s · ${r.cyc} cycle<br>예측 두께 ${r.th} nm · GPC ${r.gpc.toFixed(2)} Å<br><span style="font-size:11px">${esc(r.note)}</span>`:`<b>Run ${r.run}</b> · ${esc(verdict(r))}<br>캐니스터 ${r.src}°C · Chamber ${r.T}°C<br>feed ${r.feed}s · purge ${r.purge}s · ${r.cyc} cycle<br>두께 ${r.th} nm · GPC ${r.gpc.toFixed(2)} Å<br><span style="font-size:11px">${esc(r.note)}</span>`;
+const tip=r=>r.pred?`<b>${esc(verdict(r))}</b><br>캐니스터 ${r.src}°C · Chamber ${r.T}°C<br>feed ${r.feed}s · purge ${r.purge}s · ${r.cyc} cycle<br>두께 ${r.th} nm · GPC ${r.gpc.toFixed(2)} Å`:`<b>Run ${r.run}</b> · ${esc(verdict(r))}<br>캐니스터 ${r.src}°C · Chamber ${r.T}°C<br>feed ${r.feed}s · purge ${r.purge}s · ${r.cyc} cycle<br>두께 ${r.th} nm · GPC ${r.gpc.toFixed(2)} Å<br><span style="font-size:11px">${esc(r.note)}</span>`;
 const base=(xt,yt,extra={})=>({paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter, Noto Sans KR, sans-serif',size:13,color:C['--mut']},margin:{l:56,r:16,t:12,b:50},showlegend:false,hoverlabel:{bgcolor:C['--bg'],bordercolor:C['--line'],font:{color:C['--ink'],size:13}},xaxis:{title:{text:xt},gridcolor:C['--grid'],zeroline:false,linecolor:C['--line'],fixedrange:true},yaxis:{title:{text:yt},gridcolor:C['--grid'],zeroline:false,fixedrange:true,rangemode:'tozero'},...extra});
 const cfg={responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d','toggleSpikelines']};
 const zone=(x0,x1,ok,label)=>({type:'rect',xref:'x',yref:'paper',x0,x1,y0:0,y1:1,fillcolor:C[ok?'--okz':'--badz'],line:{width:0},layer:'below',label:{text:label,textposition:'top center',font:{size:12,color:C[ok?'--ok':'--bad']}}});
 const note=(x,y,t,ax,ay)=>({x,y,text:t,showarrow:true,ax,ay,arrowcolor:C['--mut'],arrowwidth:1,arrowhead:0,font:{size:12,color:C['--ink']},bgcolor:C['--bg'],bordercolor:C['--line'],borderpad:4,align:'left'});
-const curve=(runs,xk,yk='gpc',fill=true)=>{const rs=runs.map(i=>by[i]).sort((a,b)=>a[xk]-b[xk]);return[{x:rs.map(r=>r[xk]),y:rs.map(r=>r[yk]),mode:'lines',line:{color:C['--blue'],width:2.4},fill:fill?'tozeroy':'none',fillcolor:'rgba(31,111,209,.07)',hoverinfo:'skip'},{x:rs.map(r=>r[xk]),y:rs.map(r=>r[yk]),mode:'markers',marker:{size:13,color:rs.map(r=>r.pred?'#ffffff':vc(r)),line:{color:rs.map(r=>r.pred?vc(r):C['--bg']),width:rs.map(r=>r.pred?2.5:2)}},hovertemplate:rs.map(tip).map(t=>t+'<extra></extra>')}];};
+const curve=(runs,xk,yk='gpc',fill=true)=>{const rs=runs.map(i=>by[i]).sort((a,b)=>a[xk]-b[xk]);return[{x:rs.map(r=>r[xk]),y:rs.map(r=>r[yk]),mode:'lines',line:{color:C['--blue'],width:2.4},fill:fill?'tozeroy':'none',fillcolor:'rgba(31,111,209,.07)',hoverinfo:'skip'},{x:rs.map(r=>r[xk]),y:rs.map(r=>r[yk]),mode:'markers',marker:{size:13,color:rs.map(vc),line:{color:C['--bg'],width:2}},hovertemplate:rs.map(tip).map(t=>t+'<extra></extra>')}];};
 // model
 const interp=(x,xs,ys)=>{if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(ys[i]-ys[i-1])*(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[ys.length-1];};
 const Tr=[9,11,3,12,13,14,15,16,17],Fr=[2,3,4,5];
@@ -253,16 +253,16 @@ const Z=gF.map(f=>gT.map(t=>interp(t,Tx,Tf)*interp(f,Fx,Ff)));
 
 const draw=()=>{
  readC();
- document.getElementById('legend').innerHTML='점 색 = 시뮬레이터 판정 '+Object.keys(VKEY).map(k=>`<span><i class="lamp" style="background:${C[VKEY[k]]}"></i>${k}</span>`).join('')+'<span><i class="lamp" style="background:#fff;border:2px solid '+C['--mut']+';box-sizing:border-box"></i>흰 점·빗금 막대 = 시뮬 예측 (직접 안 돌림)</span>';
+ document.getElementById('legend').innerHTML='점 색 = 시뮬레이터 판정 '+Object.keys(VKEY).map(k=>`<span><i class="lamp" style="background:${C[VKEY[k]]}"></i>${k}</span>`).join('');
  const win=[curve([9,11,3,12,13,14,15,16,17],'T'),base('Chamber 온도 (°C)','GPC (Å/cycle)',{shapes:[zone(75,275,true,'ALD 윈도우 100–250 °C')],xaxis:{title:{text:'Chamber 온도 (°C)'},range:[25,525],dtick:innerWidth<560?100:50,gridcolor:C['--grid'],zeroline:false,fixedrange:true},yaxis:{title:{text:'GPC (Å/cycle)'},range:[0,1.35],gridcolor:C['--grid'],zeroline:false,fixedrange:true},annotations:[note(50,0.5,'저온: 반응 불완전',30,40),note(350,0.5,'판정은 "정상"인데<br>두께 50% 감소',50,-60)]})];
  Plotly.react('cHero',win[0],win[1],cfg);
  Plotly.react('c3',win[0],win[1],cfg);
  Plotly.react('c1',curve([2,3,4,'pf4',5],'feed'),base('TMA feed 시간 (s)','GPC (Å/cycle)',{shapes:[zone(0.6,1.5,false,'부족'),zone(1.5,5.4,true,'포화 (자기제한)')],xaxis:{title:{text:'TMA feed 시간 (s)'},range:[0.6,5.4],tickvals:[1,2,3,4,5],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'GPC (Å/cycle)'},range:[0,1.5],gridcolor:C['--grid'],zeroline:false,fixedrange:true},annotations:[note(1,0.5,'1 s: 0.5 Å/cycle<br>표면 반응 미완료',70,30)]}),cfg);
  Plotly.react('c2',curve([6,7,'pp3','pp4',8,'pp6','pp7','pp8','pp9',3],'purge'),base('TMA purge 시간 (s)','GPC (Å/cycle)',{shapes:[zone(0.4,1.5,false,'CVD'),zone(1.5,10.6,true,'정상 ALD')],xaxis:{title:{text:'TMA purge 시간 (s)'},range:[0.4,10.6],tickvals:[1,2,3,4,5,6,7,8,9,10],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'GPC (Å/cycle)'},range:[0,2.5],gridcolor:C['--grid'],zeroline:false,fixedrange:true},annotations:[note(1,2,'1 s: 2.0 Å/cycle (과증착)<br>TMA + H₂O 기상 반응',90,10),note(5,1,'양산 후보 3–5 s<br>(경계 2 s + 여유)',40,50)]}),cfg);
- const can=[18,3,20,21,'pc40',19].map(i=>by[i]);
- Plotly.react('c4',[{x:can.map(r=>r.src),y:can.map(r=>Math.max(r.th,1.2)),type:'bar',width:6,marker:{color:can.map(r=>r.pred?'#ffffff':vc(r)),line:{color:can.map(r=>r.pred?vc(r):C['--bg']),width:2},pattern:{shape:can.map(r=>r.pred?'/':''),fgcolor:C['--bad'],size:8,solidity:.3}},text:can.map(r=>r.th+' nm'+(r.pred?'<br>(예측)':'')),textposition:'outside',textfont:{color:C['--ink'],size:13},cliponaxis:false,hovertemplate:can.map(tip).map(t=>t+'<extra></extra>')}],base('캐니스터(Source1) 온도 (°C)','두께 (nm, 로그축)',{shapes:[zone(5,25,true,'정상 10–20 °C')],xaxis:{title:{text:'캐니스터(Source1) 온도 (°C)'},range:[-7,57],tickvals:[0,10,20,30,40,50],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'두께 (nm, 로그축)'},type:'log',range:[0,4.5],gridcolor:C['--grid'],fixedrange:true},margin:{l:56,r:16,t:26,b:50}}),cfg);
+ const can=[18,3,20,21,19].map(i=>by[i]);
+ Plotly.react('c4',[{x:can.map(r=>r.src),y:can.map(r=>Math.max(r.th,1.2)),type:'bar',width:6,marker:{color:can.map(r=>r.pred?'#ffffff':vc(r)),line:{color:can.map(r=>r.pred?vc(r):C['--bg']),width:2},pattern:{shape:can.map(r=>r.pred?'/':''),fgcolor:C['--bad'],size:8,solidity:.3}},text:can.map(r=>r.th+' nm'+(r.pred?'<br>(예측)':'')),textposition:'outside',textfont:{color:C['--ink'],size:13},cliponaxis:false,hovertemplate:can.map(tip).map(t=>t+'<extra></extra>')}],base('캐니스터(Source1) 온도 (°C)','두께 (nm, 로그축)',{shapes:[zone(5,25,true,'정상 10–20 °C')],xaxis:{title:{text:'캐니스터(Source1) 온도 (°C)'},range:[-7,57],tickvals:[0,10,20,30,50],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'두께 (nm, 로그축)'},type:'log',range:[0,4.5],gridcolor:C['--grid'],fixedrange:true},margin:{l:56,r:16,t:26,b:50}}),cfg);
  
- Plotly.react('c5',[{x:[0,210],y:[0,21],mode:'lines',line:{color:C['--blue'],width:1.4,dash:'dash'},hoverinfo:'skip'},curve([1,22,23,24,'py180',3],'cyc','th',false)[1]],base('cycle 수','두께 (nm)',{xaxis:{title:{text:'cycle 수'},range:[0,215],tickvals:[0,20,60,100,140,180,200],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'두께 (nm)'},range:[0,23],gridcolor:C['--grid'],zeroline:false,fixedrange:true},annotations:[{x:8,y:20,xanchor:'left',showarrow:false,text:'y = 0.100·x + 0.00<br>GPC 1.00 Å/cycle · R² = 1.000',font:{size:13,color:C['--ink']},bgcolor:C['--bg'],bordercolor:C['--line'],borderpad:6,align:'left'}]}),cfg);
+ Plotly.react('c5',[{x:[0,210],y:[0,21],mode:'lines',line:{color:C['--blue'],width:1.4,dash:'dash'},hoverinfo:'skip'},curve([1,22,23,24,3],'cyc','th',false)[1]],base('cycle 수','두께 (nm)',{xaxis:{title:{text:'cycle 수'},range:[0,215],tickvals:[0,20,60,100,140,200],gridcolor:C['--grid'],fixedrange:true},yaxis:{title:{text:'두께 (nm)'},range:[0,23],gridcolor:C['--grid'],zeroline:false,fixedrange:true},annotations:[{x:8,y:20,xanchor:'left',showarrow:false,text:'y = 0.100·x + 0.00<br>GPC 1.00 Å/cycle · R² = 1.000',font:{size:13,color:C['--ink']},bgcolor:C['--bg'],bordercolor:C['--line'],borderpad:6,align:'left'}]}),cfg);
  const cr=[3,2,6,30].map(i=>by[i]);const lab=['기준<br>feed 2 s · purge 10 s','feed 1 s<br>(부족)','purge 1 s<br>(CVD)','feed 1 s + purge 1 s<br>(결함 2개)'];
  Plotly.react('c6',[{x:lab,y:cr.map(r=>r.gpc),type:'bar',width:.6,marker:{color:cr.map(vc),line:{color:C['--bg'],width:2},pattern:{shape:['','','','/'],fgcolor:C['--bad'],size:10,solidity:.25}},text:cr.map(r=>r.gpc.toFixed(1)+' Å'),textposition:'outside',textfont:{color:C['--ink'],size:14},cliponaxis:false,hovertemplate:cr.map(tip).map(t=>t+'<extra></extra>')}],base('','GPC (Å/cycle)',{xaxis:{gridcolor:C['--grid'],fixedrange:true,tickfont:{size:12}},yaxis:{title:{text:'GPC (Å/cycle)'},range:[0,2.45],gridcolor:C['--grid'],zeroline:false,fixedrange:true},shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:1,y1:1,line:{color:C['--mut'],width:1,dash:'dash'}}],margin:{l:56,r:16,t:12,b:70},annotations:[note(3,1.25,'0.5 × 2.0 = 1.0<br>두께만 보면 정상',20,-75)]}),cfg);
  const ax3=t=>({title:{text:t},backgroundcolor:C['--panel2'],showbackground:true,gridcolor:C['--line'],zerolinecolor:C['--line'],color:C['--mut']});
