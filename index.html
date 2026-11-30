@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Al2O3 ALD(TMA/H2O) XR 시뮬레이터 33회 실험 데이터 분석: 인터랙티브 그래프 8종과 공정 의미">
 <title>ALD 증착 데이터 분석</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,15 +15,13 @@
    COLOUR steel #d5dbe0 panel, white ground, black ink, process blue for traces, status lamps for verdicts
    TYPE Inter Tight 600 for numbers/titles + Noto Sans KR text
    LAYOUT laptop: title+finding+figures left 38%, trace right; phone: title, trace, figures */
-:root{color-scheme:light;--bg:#ffffff;--panel:#d5dbe0;--panel2:#eef1f3;--ink:#111417;--mut:#555d66;--line:#c3cad1;--grid:#e6e9ec;--blue:#1f6fd1;--ok:#0a9a20;--low:#c98f00;--over:#e8763f;--bad:#d33233;--none:#8d949b;--okz:rgba(10,154,32,.09);--badz:rgba(211,50,51,.08)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16191c;--panel:#22282e;--panel2:#1c2126;--ink:#eef1f3;--mut:#a3abb3;--line:#3a424a;--grid:#2a3138;--blue:#5aa2f2;--ok:#2fc24a;--low:#e8b21c;--over:#f28c5a;--bad:#ef5a59;--none:#8d949b;--okz:rgba(47,194,74,.12);--badz:rgba(239,90,89,.11)}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#16191c;--panel:#22282e;--panel2:#1c2126;--ink:#eef1f3;--mut:#a3abb3;--line:#3a424a;--grid:#2a3138;--blue:#5aa2f2;--ok:#2fc24a;--low:#e8b21c;--over:#f28c5a;--bad:#ef5a59;--none:#8d949b;--okz:rgba(47,194,74,.12);--badz:rgba(239,90,89,.11)}
+:root{color-scheme:light;--bg:#ffffff;--panel:#ffffff;--panel2:#f3f5f7;--ink:#111417;--mut:#555d66;--line:#c3cad1;--grid:#e6e9ec;--blue:#1f6fd1;--ok:#0a9a20;--low:#c98f00;--over:#e8763f;--bad:#d33233;--none:#8d949b;--okz:rgba(10,154,32,.09);--badz:rgba(211,50,51,.08)}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;margin:0;word-break:keep-all;overflow-wrap:anywhere}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .num,h1,h2{font-family:"Inter Tight","Noto Sans KR",sans-serif}
-.top{background:var(--panel);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.top{background:#fff;border-bottom:1px solid var(--line);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
 .crumb{font-size:14px;color:var(--mut);margin:0 0 10px}
 .crumb a{color:inherit}
 .hero{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(20px,3vw,44px);align-items:stretch}
@@ -33,7 +32,7 @@ h1{font-size:clamp(32px,4.2vw,48px);line-height:1.08;letter-spacing:-.02em;margi
 .figs b{display:block;font:600 28px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
 .figs span{font-size:13.5px;color:var(--mut)}
 .cond{font-size:14px;color:var(--mut);margin:16px 0 0}
-.screen{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 14px 6px;display:flex;flex-direction:column}
+.screen{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 14px 6px;display:flex;flex-direction:column}
 .screen h3{margin:0;font-size:16px}
 .screen p{margin:2px 0 0;font-size:14px;color:var(--mut)}
 .chart{width:100%;height:360px}
@@ -250,7 +249,7 @@ document.getElementById('tb').innerHTML=R.map(r=>`<tr><td class="n">${r.run}</td
 const go=()=>{try{draw()}catch(e){console.error(e)}};let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(go,250)});
 if(window.Plotly)go();else window.addEventListener('load',go);
 const mo=new MutationObserver(go);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',go);
+
 }
 </script>
 
