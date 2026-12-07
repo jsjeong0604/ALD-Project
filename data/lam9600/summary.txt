@@ -1,0 +1,161 @@
+﻿LAM 9600 Metal Etch data (Eigenvector Research; Wise et al., J. Chemometrics 1999)
+Source: https://eigenvector.com/data/Etch/ (MACHINE_Data.mat, OES_DATA.mat, RFM_DATA.mat)
+
+== MACHINE_Data.mat (struct LAMDATA) ==
+fields: INFORMATION, calibration, calib_names, test, test_names, fault_names, variables
+variables (21): Time, Step Number, BCl3 Flow, Cl2 Flow, RF Btm Pwr, RF Btm Rfl Pwr, Endpt A, He Press, Pressure, RF Tuner, RF Load, RF Phase Err, RF Pwr, RF Impedance, TCP Tuner, TCP Phase Err, TCP Impedance, TCP Top Pwr, TCP Rfl Pwr, TCP Load, Vat Valve
+normal (calibration) wafers: 108   fault (test) wafers: 21   total: 129
+rows per wafer: normal 3-112, fault 56-108, all 3-112
+machine_long.csv: 12829 rows x 26 cols
+
+wafers per experiment (normal / fault):
+  exp 29: 34 / 9
+  exp 31: 37 / 6
+  exp 33: 37 / 6
+
+fault_names (21), in test order:
+  l2915.txm  TCP +50
+  l2916.txm  RF -12
+  l2917.txm  RF +10
+  l2918.txm  Pr +3
+  l2936.txm  TCP +10
+  l2937.txm  BCl3 +5
+  l2938.txm  Pr -2
+  l2939.txm  Cl2 -5
+  l2940.txm  He Chuck
+  l3120.txm  TCP +30
+  l3121.txm  Cl2 +5
+  l3122.txm  RF +8
+  l3141.txm  BCl3 -5
+  l3142.txm  Pr +2
+  l3143.txm  TCP -20
+  l3318.txm  TCP -15
+  l3319.txm  Cl2 -10
+  l3320.txm  RF -12
+  l3339.txm  BCl3 +10
+  l3340.txm  Pr +1
+  l3341.txm  TCP +20
+
+experiment identification: file name 'lEEWW.txm' -> EE = experiment number (29/31/33), WW = wafer number in that run.
+  (OES files use 'sEEWW.int', RFM files 'rEEWW.txt' with the same EEWW, so wafers can be matched across sensors.)
+
+== OES_DATA.mat (struct OESDATA) ==  [not saved to CSV]
+fields: INFORMATION, calibration, calib_names, test, test_names, fault_names, wave_axis
+calibration: 106 wafers, rows 36-38, cols [129]
+test: 20 wafers, rows 38-38, cols [129]
+wave_axis shape: (129,)
+
+== RFM_DATA.mat (struct RFMDATA) ==  [not saved to CSV]
+fields: INFORMATION, calibration, calib_names, test, test_names, fault_names, variables, units
+calibration: 106 wafers, rows 26-32, cols [71]
+test: 20 wafers, rows 25-30, cols [71]
+variables: 71
+
+== MACHINE INFORMATION text (original) ==
+This data set consists of the engineering variables from a
+LAM 9600 Metal Etcher over the course of etching 129 wafers.
+The data consists of 108 normal wafers taken during 3
+experiments (numbers 29, 31 and 33) and 21 wafers with
+intentionally induced faults taken during the same experiments.
+Note that the experiments were run several weeks apart and data
+from different experiments has a different mean and somewhat
+different covariance structure. The experiment number is in the
+name of the wafer in the calib_names and test_names fields,
+respectively.
+
+For more information about this data set, please see:
+B.M. Wise, N.B. Gallagher, S.W. Butler, D.D. White, Jr. and
+G.G. Barna, "A Comparison of Principal Components Analysis,
+Multi-way Principal Components Analysis, Tri-linear
+Decomposition and Parallel Factor Analysis for Fault Detection
+in a Semiconductor Etch Process", J. Chemometrics, in press,
+1999
+
+The specific fields in this structure array are described
+below:
+
+  INFORMATION: [ 29x63 char]  This field
+  calibration: {108x1  cell}  The normal or calibration wafers
+  calib_names: [108x9  char]  Names of the calibration wafers
+         test: { 21x1  cell}  The test or faulty wafers
+   test_names: [ 21x9  char]  Names of the test wafers
+  fault_names: [ 21x9  char]  Names of the specific faults
+    variables: [ 21x14 char]  Names of the variables
+
+== OES INFORMATION text (original) ==
+This data set consists of the Optical Emission Spectra (OES)
+from a LAM 9600 Metal Etcher over the course of etching 126
+wafers. The data consists of 106 normal wafers taken during 3
+experiments (numbers 29, 31 and 33) and 20 wafers with
+intentionally induced faults taken during the same experiments.
+Note that the experiments were run several weeks apart and data
+from different experiments has a different mean and somewhat
+different covariance structure. The experiment number is in the
+name of the wafer in the calib_names and test_names fields,
+respectively. Note that this data consists of integrated peak
+areas at for peaks at 43 wavelengths but looking across the
+plasma in 3 different locations perpendicular to the overall gas
+flow in the system.
+
+This data was originally taken at Texas Instruments as part of
+the SEMATECH J-88 project.
+
+For more information about this data set, please see:
+B.M. Wise, N.B. Gallagher, S.W. Butler, D.D. White, Jr. and
+G.G. Barna, "A Comparison of Principal Components Analysis,
+Multi-way Principal Components Analysis, Tri-linear
+Decomposition and Parallel Factor Analysis for Fault Detection
+in a Semiconductor Etch Process", J. Chemometrics, in press,
+1999
+
+The specific fields in this structure array are described
+below:
+
+  INFORMATION: [ 35x65 char   ]  This field
+  calibration: {106x1  cell   }  The normal or calibration wafers
+  calib_names: [106x9  char   ]  Names of the calibration wafers
+         test: { 20x1  cell   }  The test or faulty wafers
+   test_names: [ 20x9  char   ]  Names of the test wafers
+  fault_names: [ 20x9  char   ]  Names of the specific faults
+    wave_axis: [  1x129 double]  Wavelengths in nm of peaks
+
+== RFM INFORMATION text (original) ==
+This data set consists of the Radio Frequency Monitoring (RFM)
+data from a LAM 9600 Metal Etcher over the course of etching 126
+wafers. The data consists of 106 normal wafers taken during 3
+experiments (numbers 29, 31 and 33) and 20 wafers with
+intentionally induced faults taken during the same experiments.
+Note that the experiments were run several weeks apart and data
+from different experiments has a different mean and somewhat
+different covariance structure. The experiment number is in the
+name of the wafer in the calib_names and test_names fields,
+respectively.
+
+This data was originally taken at Texas Instruments as part of
+the SEMATECH J-88 project.
+
+For more information about this data set, please see:
+B.M. Wise, N.B. Gallagher, S.W. Butler, D.D. White, Jr. and
+G.G. Barna, "A Comparison of Principal Components Analysis,
+Multi-way Principal Components Analysis, Tri-linear
+Decomposition and Parallel Factor Analysis for Fault Detection
+in a Semiconductor Etch Process", J. Chemometrics, in press,
+1999
+
+The specific fields in this structure array are described below:
+
+  INFORMATION: [ 32x65 char]  This field
+  calibration: {106x1  cell}  The normal or calibration wafers
+  calib_names: [106x9  char]  Names of the calibration wafers
+         test: { 20x1  cell}  The test or faulty wafers
+   test_names: [ 20x9  char]  Names of the test wafers
+  fault_names: [ 20x9  char]  Names of the specific faults
+    variables: [ 71x6  char]  Variable names
+        units: [ 71x6  char]  Units of the variables
+
+== Notes (checked by me) ==
+- Normal wafer l3125 has only 3 rows (all other wafers 56-112). Probably a truncated record; consider excluding it.
+- Fault 'RF -12' occurs twice (l2916 in exp 29, l3320 in exp 33).
+- MACHINE has 21 fault wafers, OES/RFM have 20 (l2916 'RF -12' missing there); OES has 106 vs 108 normal wafers (missing 3306, 3325); RFM has 106 (missing 2902, 2919).
+- Step Number takes only values 4 and 5 (the two main etch steps recorded).
+- CSV columns: wafer_id, group, fault_name, experiment, time_index, then the 21 variables above.
